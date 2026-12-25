@@ -1,0 +1,10 @@
+{
+  "name": "paper-paisa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Day-1 scaffold with thin backend proxy for Sarvam Token Factory & Bulbul TTS",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
