@@ -266,6 +266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let isPortrait = true;
       let notes = [];
       let totalNotesInStack = 0;
+      let stackTotal = TARGET_TOTAL;
       let countedAmount = 0;
       let countedDenoms = [];
       let startedNudgeFired = false;
@@ -273,6 +274,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let doneNudgeFired = false;
       let lastNudgeText = '';
       let currentAudio = null;
+      let nudgeRequestId = 0;
+      let activeAbortController = null;
+      let flickAudioCtx = null;
 
       const stage = document.getElementById('cash-stack-stage');
       const progressText = document.getElementById('progress-pill-text');
@@ -294,11 +298,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return '₹' + Number(num || 0).toLocaleString('en-IN');
       }
 
+      function stopCurrentAudio() {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+          currentAudio = null;
+        }
+      }
+
       function playFlickSound() {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
-          const ctx = new AudioCtx();
+          if (!flickAudioCtx) flickAudioCtx = new AudioCtx();
+          if (flickAudioCtx.state === 'suspended') flickAudioCtx.resume().catch(function () {});
+          const ctx = flickAudioCtx;
           const bufferSize = Math.floor(ctx.sampleRate * 0.045);
           const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
           const data = buffer.getChannelData(0);
@@ -319,18 +333,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         } catch (e) {}
       }
 
-      async function speakNudge(text) {
+      async function speakNudge(text, reqId, signal) {
         try {
           if (!text) return;
-          if (currentAudio) {
-            currentAudio.pause();
-            currentAudio = null;
-          }
+          if (reqId !== undefined && reqId !== nudgeRequestId) return;
+          stopCurrentAudio();
           const clonedVoiceIds = JSON.parse(localStorage.getItem('clonedVoiceIds') || '{}');
           const voiceMeta = clonedVoiceIds[activeSpeakingPersona] || {};
           const res = await fetch('/api/tts', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: signal,
             body: JSON.stringify({
               text: text,
               language: currentLang,
@@ -342,14 +355,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
           if (!res.ok) return;
           const data = await res.json();
+          // Ignore stale response if user already triggered a newer nudge
+          if (reqId !== undefined && reqId !== nudgeRequestId) return;
           if (data && data.audio) {
+            stopCurrentAudio();
             currentAudio = new Audio('data:audio/wav;base64,' + data.audio);
             currentAudio.play().catch(function () {});
           }
-        } catch (e) {}
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
       }
 
       async function fetchAndSpeakNudge(stageLabel) {
+        // Cancel any previous in-flight nudge/TTS request and stop active audio so voices never overlap
+        nudgeRequestId += 1;
+        const myReqId = nudgeRequestId;
+        if (activeAbortController) {
+          activeAbortController.abort();
+        }
+        activeAbortController = new AbortController();
+        stopCurrentAudio();
+
         try {
           if (isMultipleMode) {
             activeSpeakingPersona = ROUND_PERSONAS[roundIndex % ROUND_PERSONAS.length];
@@ -361,10 +388,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const res = await fetch('/api/nudge', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: activeAbortController.signal,
             body: JSON.stringify({
               merchant: activeExpense.title || 'Swiggy',
               category: activeExpense.category || 'Food',
-              amount: TARGET_TOTAL,
+              amount: stackTotal,
               persona: activeSpeakingPersona,
               language: currentLang,
               todayTotal: todayTotal,
@@ -372,20 +400,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             })
           });
           const data = await res.json();
-          lastNudgeText = data.text || (formatINR(TARGET_TOTAL) + ' in real notes—feel it yet?');
+          if (myReqId !== nudgeRequestId) return;
+          lastNudgeText = data.text || (formatINR(stackTotal) + ' in real notes—feel it yet?');
           nudgeText.textContent = '"' + lastNudgeText + '"';
-          speakNudge(lastNudgeText);
+          speakNudge(lastNudgeText, myReqId, activeAbortController.signal);
           if (isMultipleMode) {
             roundIndex = (roundIndex + 1) % ROUND_PERSONAS.length;
           }
         } catch (e) {
+          if (e && e.name === 'AbortError') return;
           nudgeText.textContent = 'Count each note slowly—feel the spend!';
         }
       }
 
       replayNudgeBtn.addEventListener('click', function () {
         if (lastNudgeText) {
-          speakNudge(lastNudgeText);
+          nudgeRequestId += 1;
+          if (activeAbortController) activeAbortController.abort();
+          activeAbortController = new AbortController();
+          speakNudge(lastNudgeText, nudgeRequestId, activeAbortController.signal);
         } else {
           fetchAndSpeakNudge('manual');
         }
@@ -405,15 +438,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         let count10 = 0;
 
         if (mode === 'all500') {
-          count500 = Math.floor(TARGET_TOTAL / 500);
-          const rem = TARGET_TOTAL % 500;
-          count100 = Math.floor(rem / 100);
-          count10 = Math.floor((rem % 100) / 10);
+          // Pure ₹500 notes only — never mix ₹100 or ₹10 into All ₹500
+          count500 = Math.max(1, Math.ceil(TARGET_TOTAL / 500));
+          count100 = 0;
+          count10 = 0;
         } else if (mode === 'all100') {
-          count100 = Math.floor(TARGET_TOTAL / 100);
-          count10 = Math.floor((TARGET_TOTAL % 100) / 10);
+          // Pure ₹100 notes only — never mix ₹10 into All ₹100
+          count100 = Math.max(1, Math.ceil(TARGET_TOTAL / 100));
+          count10 = 0;
         } else if (mode === 'all10') {
-          count10 = Math.floor(TARGET_TOTAL / 10);
+          count10 = Math.max(1, Math.floor(TARGET_TOTAL / 10));
         } else {
           // Smart Mix: blend ₹500, ₹100 & ₹10 so you feel a realistic stack
           if (TARGET_TOTAL >= 600) {
@@ -441,6 +475,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         totalNotesInStack = notes.length;
+        stackTotal = count500 * 500 + count100 * 100 + count10 * 10;
         const parts = [];
         if (count500 > 0) parts.push(count500 + ' × ₹500');
         if (count100 > 0) parts.push(count100 + ' × ₹100');
@@ -452,7 +487,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function updateProgress() {
-        progressText.textContent = 'Counted: ' + formatINR(countedAmount) + ' / ' + formatINR(TARGET_TOTAL);
+        progressText.textContent = 'Counted: ' + formatINR(countedAmount) + ' / ' + formatINR(stackTotal);
       }
 
       function createNoteElement(note, stackIndex) {
@@ -612,10 +647,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!startedNudgeFired) {
           startedNudgeFired = true;
           fetchAndSpeakNudge('start');
-        } else if (!halfwayNudgeFired && countedAmount >= TARGET_TOTAL / 2 && countedAmount < TARGET_TOTAL) {
+        } else if (!halfwayNudgeFired && countedAmount >= stackTotal / 2 && countedAmount < stackTotal) {
           halfwayNudgeFired = true;
           fetchAndSpeakNudge('halfway');
-        } else if (!doneNudgeFired && countedAmount >= TARGET_TOTAL) {
+        } else if (!doneNudgeFired && countedAmount >= stackTotal) {
           doneNudgeFired = true;
           fetchAndSpeakNudge('done');
         }
@@ -633,7 +668,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           doneBox.className = 'w-[260px] bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col items-center text-center gap-gutter-sm shadow-[0_2px_10px_rgba(26,26,26,0.04)]';
           doneBox.innerHTML =
             '<span class="material-symbols-outlined text-[32px] text-success" aria-hidden="true">check_circle</span>' +
-            '<p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">All ' + formatINR(TARGET_TOTAL) + ' Counted</p>' +
+            '<p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">All ' + formatINR(stackTotal) + ' Counted</p>' +
             '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Select a denomination above to count again.</p>' +
             '<a href="expenses.html" class="mt-gutter-xs inline-flex items-center justify-center min-h-[40px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-sm">View Spends</a>';
           stage.appendChild(doneBox);
