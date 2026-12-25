@@ -1,38 +1,31 @@
-# Paper Paisa — Day-1 Progress Summary
+# Paper money — Sarvam Year-End Hackathon MVP
 
-Minimal Day-1 scaffold connecting a two-screen web UI to **Sarvam AI** via a thin, zero-dependency Node.js backend proxy (keeping `SARVAM_API_KEY` strictly server-side).
+**Restoring the physical pain of paying in the UPI era.**
 
-## Project Structure
+Digital UPI payments make ₹5,000 feel identical to ₹50. **Paper money** turns every expense back into a physical stack of ₹100 and ₹10 notes you have to flick through—paired with a warm, instant reaction in your family's voice via **Sarvam AI**.
 
-```
-paper-paisa/
-├── .env                  # SARVAM_API_KEY=... (gitignored)
-├── .gitignore            # ignores .env and node_modules/
-├── package.json
-├── server.js             # thin backend proxy for Sarvam Token Factory & Bulbul
-├── README.md             # Day-1 progress summary
-└── public/
-    ├── index.html        # Screen 1 (Home) + Screen 2 (Swipe Stack)
-    ├── note-100.png      # ₹100 placeholder image
-    └── note-10.png       # ₹10 placeholder image
-```
+## Lean & Intelligent Architecture
 
-## What's Working (Day 1)
+- **Zero-LLM local cash math:** Denomination breakdowns (`All ₹100`, `All ₹10`, `Smart Mix`), swipe stack counting, and SMS regex/filtering run 100% in client-side JavaScript—instant, deterministic, zero token waste.
+- **Privacy-first on-device SMS filtering:** Personal chats and OTPs stay local; only expense metadata (`merchant`, `category`, `amount`) is sent to trigger a spoken nudge.
+- **Real-time contextual Sarvam AI nudges:**
+  - `POST /api/nudge` → **Sarvam Chat API (`sarvam-105b-conversations`)** generates one crisp, witty, relatable 1-sentence reaction (max 15 words) for the exact merchant, amount, persona, and language.
+  - `POST /api/tts` → **Sarvam Bulbul TTS (`bulbul:v4-flash`)** speaks the reaction aloud in `en-IN`, `hi-IN`, `te-IN`, `ta-IN`, or `kn-IN`.
+  - `POST /api/voice-clone` → **Sarvam Instant Voice Cloning API (`/voices/create` & `/voices/clone`)** accepts a 10-second `MediaRecorder` family voice sample, with graceful fallback to a matched Bulbul preset speaker.
 
-- **Backend proxy (`server.js`)**
-  - `POST /api/chat` → proxies to Sarvam Token Factory (`https://api.sarvam.ai/v1/chat/completions`, default model `sarvam-105b-conversations`).
-  - `POST /api/tts` → proxies to Sarvam Bulbul TTS (`https://api.sarvam.ai/text-to-speech`, default model `bulbul:v3`).
-  - Serves static assets from `public/`.
-- **Frontend (`public/index.html`)**
-  - Screen 1: Home screen scaffold.
-  - Screen 2: Swipe Stack scaffold referencing `note-100.png` and `note-10.png`.
-- **Security**
-  - API key is read from `.env` on the server only; `.env` is listed in `.gitignore`.
+## Screens & Flow
 
-## Run Locally
+1. **Home (`public/index.html`)** — Daily/monthly totals, on-device SMS simulator, manual entry, and clickable expense rows that immediately trigger a live Sarvam nudge toast + spoken audio.
+2. **Tactile Cash Counting (`public/counting.html`)** — Interactive stack using local `note-100.png` and `note-10.png` images, left-swipe physics, green `COUNTED ✓` stamp, Web Audio paper-flick sound, Portrait/Landscape toggle, and live Sarvam voice nudges on start and halfway.
+3. **Family Voice (`public/voice.html`)** — Language & persona selectors (plus custom family member creation), live `POST /api/nudge` preview with **Play Nudge**, and 10s `MediaRecorder` voice cloning.
+
+All state persists locally via `localStorage` (`todayTotal`, `monthTotal`, `expenses`, `activeExpense`, `selectedLanguage`, `selectedPersona`, `clonedVoiceIds`).
+
+## Setup & Run
 
 ```bash
+npm install
 npm start
 ```
 
-Open `http://localhost:3000`.
+Ensure `.env` contains `SARVAM_API_KEY=...` (gitignored). Open `http://localhost:3000`.

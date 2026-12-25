@@ -1,0 +1,778 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper money — Family Voice Feedback</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A1A1A',
+        'on-primary': '#FFFFFF',
+        'surface': '#FAF9F6',
+        'on-surface': '#1A1A1A',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#1A1A1A',
+        'surface-container-low': '#F3F0EF',
+        'surface-container-high': '#EBE7E0',
+        'on-surface-variant': '#5F5E5E',
+        'outline': '#E6E2DA',
+        'outline-strong': '#C8C6C5',
+        'accent': '#D95D39',
+        'on-accent': '#1A1A1A',
+        'accent-container': '#FFEDE8',
+        'on-accent-container': '#862201',
+        'success': '#1F6F4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F2EA',
+        'on-success-container': '#002111',
+        'note-100': '#EDE7F6',
+        'on-note-100': '#2E1A47',
+        'note-100-border': '#D1C4E9',
+        'note-10': '#F5E6D3',
+        'on-note-10': '#3D2814',
+        'note-10-border': '#DFC7A7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'note-flick': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'note-flick': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'note-flick': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col relative pb-[96px]">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <!-- COMPONENT: button-icon -->
+      <a href="counting.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Cash Counting" class="inline-flex items-center justify-center w-[48px] h-[48px] rounded-full bg-surface-container border border-outline text-on-surface transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 class="font-headline text-headline-lg-mobile text-on-surface tracking-tight whitespace-nowrap">
+        <span data-design-text-token="headline-lg-mobile">Family Voice</span>
+      </h1>
+
+      <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+        <span class="material-symbols-outlined text-[14px] text-success" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-sm">On-Device</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-section">
+
+      <!-- Live Nudge Preview Bubble -->
+      <section aria-label="Live spoken nudge preview" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-gutter-xs">Live Counting Nudge Preview</span>
+        <div id="nudge-bubble" class="bg-surface-container border border-outline rounded-lg px-gutter-lg py-gutter-lg shadow-[0_4px_16px_rgba(26,26,26,0.06)] flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-[40px] h-[40px] rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">graphic_eq</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+              <span id="nudge-speaker" data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-container">Mom • English</span>
+              <p id="nudge-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                "Five ₹100 notes for one meal? Check the fridge next time."
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+            <button id="refresh-nudge-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-md rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+              <span>New Line</span>
+            </button>
+            <button id="play-nudge-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+              <span>Play Nudge</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Language & Persona Configuration Card -->
+      <section aria-label="Voice configuration" class="bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col gap-gutter-lg">
+        <!-- Language Selector Pills -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Language</h2>
+          <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Nudge language">
+            <button data-lang="Hindi" aria-pressed="false" type="button" class="lang-chip min-h-[40px] px-gutter-lg py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+              <span data-design-text-token="label-sm">Hindi</span>
+            </button>
+            <button data-lang="Telugu" aria-pressed="false" type="button" class="lang-chip min-h-[40px] px-gutter-lg py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+              <span data-design-text-token="label-sm">Telugu</span>
+            </button>
+            <button data-lang="Tamil" aria-pressed="false" type="button" class="lang-chip min-h-[40px] px-gutter-lg py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+              <span data-design-text-token="label-sm">Tamil</span>
+            </button>
+            <button data-lang="Kannada" aria-pressed="false" type="button" class="lang-chip min-h-[40px] px-gutter-lg py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+              <span data-design-text-token="label-sm">Kannada</span>
+            </button>
+            <button data-lang="English" aria-pressed="true" type="button" class="lang-chip min-h-[40px] px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">English</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Family Persona Selector Chips -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Family Persona</h2>
+            <button id="toggle-add-persona-btn" type="button" aria-expanded="false" aria-controls="custom-persona-form" class="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-sm">Add Person</span>
+            </button>
+          </div>
+
+          <div id="persona-grid" class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Family persona">
+            <button data-persona="Mom" aria-pressed="true" type="button" class="persona-chip inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">face_3</span>
+              <span data-design-text-token="label-lg">Mom</span>
+            </button>
+            <button data-persona="Dad" aria-pressed="false" type="button" class="persona-chip inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">face_6</span>
+              <span data-design-text-token="label-lg">Dad</span>
+            </button>
+            <button data-persona="Grandma" aria-pressed="false" type="button" class="persona-chip inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">elderly_woman</span>
+              <span data-design-text-token="label-lg">Grandma</span>
+            </button>
+            <button data-persona="Grandpa" aria-pressed="false" type="button" class="persona-chip inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">elderly</span>
+              <span data-design-text-token="label-lg">Grandpa</span>
+            </button>
+            <button data-persona="Multiple" aria-pressed="false" type="button" class="persona-chip col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+              <span data-design-text-token="label-lg">Multiple (Rounds: Mom, Dad, Grandma, Grandpa)</span>
+            </button>
+          </div>
+
+          <!-- Inline Custom Person Creator -->
+          <form id="custom-persona-form" hidden class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <label for="custom-persona-input" class="sr-only">Custom family member name</label>
+            <input id="custom-persona-input" type="text" maxlength="18" placeholder="e.g., Sister, Uncle, Priya" class="flex-1 min-w-0 min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            <button type="submit" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg shrink-0 transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span data-design-text-token="label-lg">Add</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Record Voice Sample for Sarvam Voice Cloning -->
+      <section aria-label="Voice dubbing sample recorder" class="bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voice Dubbing Sample</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Select a persona and record a 10s voice sample to clone via Sarvam AI (with Bulbul preset fallback).
+            </p>
+          </div>
+          <span id="dub-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm shrink-0">
+            <span id="dub-status-dot" class="w-2 h-2 rounded-full bg-outline-strong"></span>
+            <span id="dub-status-text" data-design-text-token="label-sm">No sample</span>
+          </span>
+        </div>
+
+        <!-- Persona Selector for Voice Sample -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Recording voice for</span>
+          <div id="sample-persona-group" class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Select persona for voice sample">
+            <button data-sample-persona="Mom" aria-pressed="true" type="button" class="sample-persona-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Mom</span>
+            </button>
+            <button data-sample-persona="Dad" aria-pressed="false" type="button" class="sample-persona-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+              <span data-design-text-token="label-sm">Dad</span>
+            </button>
+            <button data-sample-persona="Grandma" aria-pressed="false" type="button" class="sample-persona-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+              <span data-design-text-token="label-sm">Grandma</span>
+            </button>
+            <button data-sample-persona="Grandpa" aria-pressed="false" type="button" class="sample-persona-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+              <span data-design-text-token="label-sm">Grandpa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Read-Aloud Calibration Prompt -->
+        <div class="bg-surface border border-outline rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Calibration line for voice dubbing</span>
+          <p id="calibration-line" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            "Count every rupee thoughtfully, and pause for a moment before you spend."
+          </p>
+        </div>
+
+        <!-- Waveform & Timer Strip -->
+        <div class="bg-surface border border-outline rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+          <div id="dub-waveform" class="flex items-center gap-gutter-xs h-7 flex-1" aria-hidden="true">
+            <span class="wave-bar w-1 h-2 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-4 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-3 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-5 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-3 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-6 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-4 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-2 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-5 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-4 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-5 rounded-full bg-outline-strong transition-all duration-150"></span>
+            <span class="wave-bar w-1 h-2 rounded-full bg-outline-strong transition-all duration-150"></span>
+          </div>
+          <span id="dub-timer" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums shrink-0">00:00 / 00:10</span>
+        </div>
+
+        <p id="clone-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant" hidden></p>
+
+        <!-- Recorder Action Controls -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button id="record-voice-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="flex-1 inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-accent-container text-on-accent-container font-label text-label-lg transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span id="record-btn-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+            <span id="record-btn-label" data-design-text-token="label-lg">Record Sample for Mom</span>
+          </button>
+
+          <button id="reset-sample-btn" type="button" hidden aria-label="Re-record voice sample" class="inline-flex items-center justify-center min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="label-lg">Re-record</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 px-page-margin pb-gutter-lg pt-gutter-md bg-gradient-to-t from-surface via-surface to-transparent">
+      <!-- COMPONENT: button-primary -->
+      <a href="counting.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_4px_16px_rgba(26,26,26,0.16)] transition-transform duration-state-change ease-state-change active:scale-[0.98] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Back to Counting</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const LANG_CODE_MAP = {
+        English: 'en-IN',
+        Hindi: 'hi-IN',
+        Telugu: 'te-IN',
+        Tamil: 'ta-IN',
+        Kannada: 'kn-IN'
+      };
+
+      let currentLang = localStorage.getItem('selectedLanguage') || 'English';
+      let currentPersona = localStorage.getItem('selectedPersona') || 'Mom';
+      let samplePersona = currentPersona;
+      let clonedVoiceIds = JSON.parse(localStorage.getItem('clonedVoiceIds') || '{}');
+      const activeExpense = JSON.parse(localStorage.getItem('activeExpense') || 'null') || {
+        title: 'Swiggy',
+        category: 'Food',
+        amount: 500
+      };
+      const todayTotal = Number(localStorage.getItem('todayTotal')) || 500;
+
+      let recording = false;
+      let elapsedSec = 0;
+      let timerId = null;
+      let waveId = null;
+      let mediaRecorder = null;
+      let mediaStream = null;
+      let recordedChunks = [];
+      let currentNudgeLine = '';
+      let currentAudio = null;
+
+      const nudgeSpeaker = document.getElementById('nudge-speaker');
+      const nudgeText = document.getElementById('nudge-text');
+      const playNudgeBtn = document.getElementById('play-nudge-btn');
+      const refreshNudgeBtn = document.getElementById('refresh-nudge-btn');
+      const personaGrid = document.getElementById('persona-grid');
+      const samplePersonaGroup = document.getElementById('sample-persona-group');
+      const toggleAddBtn = document.getElementById('toggle-add-persona-btn');
+      const customForm = document.getElementById('custom-persona-form');
+      const customInput = document.getElementById('custom-persona-input');
+      const recordBtn = document.getElementById('record-voice-btn');
+      const recordBtnIcon = document.getElementById('record-btn-icon');
+      const recordBtnLabel = document.getElementById('record-btn-label');
+      const resetSampleBtn = document.getElementById('reset-sample-btn');
+      const dubTimer = document.getElementById('dub-timer');
+      const dubStatusPill = document.getElementById('dub-status-pill');
+      const dubStatusDot = document.getElementById('dub-status-dot');
+      const dubStatusText = document.getElementById('dub-status-text');
+      const cloneFeedback = document.getElementById('clone-feedback');
+      const waveBars = document.querySelectorAll('.wave-bar');
+
+      const ROUND_PERSONAS = ['Mom', 'Dad', 'Grandma', 'Grandpa'];
+      let roundIndex = 0;
+      let activePreviewPersona = currentPersona === 'Multiple' ? ROUND_PERSONAS[0] : currentPersona;
+
+      function updateSpeakerLabel() {
+        const displayPersona = currentPersona === 'Multiple'
+          ? activePreviewPersona + ' (Round ' + ((roundIndex % ROUND_PERSONAS.length) + 1) + '/' + ROUND_PERSONAS.length + ')'
+          : currentPersona;
+        const lookupPersona = currentPersona === 'Multiple' ? activePreviewPersona : currentPersona;
+        const entry = clonedVoiceIds[lookupPersona];
+        const suffix = entry && entry.mode === 'cloned'
+          ? ' • Cloned'
+          : entry ? ' • Preset Ready' : '';
+        nudgeSpeaker.textContent = displayPersona + ' • ' + currentLang + suffix;
+      }
+
+      async function fetchLiveNudge() {
+        if (currentPersona === 'Multiple') {
+          activePreviewPersona = ROUND_PERSONAS[roundIndex % ROUND_PERSONAS.length];
+        } else {
+          activePreviewPersona = currentPersona;
+        }
+        updateSpeakerLabel();
+        nudgeText.textContent = 'Generating live preview for ' + activeExpense.title + '…';
+        try {
+          const res = await fetch('/api/nudge', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              merchant: activeExpense.title || 'Swiggy',
+              category: activeExpense.category || 'Food',
+              amount: activeExpense.amount || 500,
+              persona: activePreviewPersona,
+              language: currentLang,
+              todayTotal: todayTotal
+            })
+          });
+          const data = await res.json();
+          currentNudgeLine = data.text || 'Pause for a second before spending this.';
+          nudgeText.textContent = '"' + currentNudgeLine + '"';
+          if (currentPersona === 'Multiple') {
+            roundIndex = (roundIndex + 1) % ROUND_PERSONAS.length;
+          }
+        } catch (err) {
+          nudgeText.textContent = 'Could not reach /api/nudge. Start server.js and try again.';
+        }
+      }
+
+      async function playNudge() {
+        const textToSpeak = currentNudgeLine || nudgeText.textContent.replace(/^["']|["']$/g, '').trim();
+        if (!textToSpeak) return;
+        playNudgeBtn.disabled = true;
+        const labelSpan = playNudgeBtn.querySelector('span:last-child');
+        const oldLabel = labelSpan.textContent;
+        labelSpan.textContent = 'Playing…';
+        try {
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio = null;
+          }
+          const voiceMeta = clonedVoiceIds[activePreviewPersona] || {};
+          const res = await fetch('/api/tts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: textToSpeak,
+              language: currentLang,
+              language_code: LANG_CODE_MAP[currentLang] || 'en-IN',
+              persona: activePreviewPersona,
+              speaker: voiceMeta.fallback_speaker || undefined,
+              voice_id: voiceMeta.voice_id || undefined
+            })
+          });
+          const data = await res.json();
+          if (data && data.audio) {
+            currentAudio = new Audio('data:audio/wav;base64,' + data.audio);
+            currentAudio.play().catch(function () {});
+          }
+        } catch (err) {
+          console.warn('TTS error:', err);
+        } finally {
+          playNudgeBtn.disabled = false;
+          labelSpan.textContent = oldLabel;
+        }
+      }
+
+      playNudgeBtn.addEventListener('click', playNudge);
+      refreshNudgeBtn.addEventListener('click', fetchLiveNudge);
+
+      function formatTimer(sec) {
+        return '00:' + String(sec).padStart(2, '0') + ' / 00:10';
+      }
+
+      function resetWaveBars(activeColor) {
+        const heights = [8, 14, 10, 20, 12, 24, 16, 10, 22, 14, 18, 9];
+        waveBars.forEach(function (bar, i) {
+          bar.style.height = heights[i % heights.length] + 'px';
+          bar.classList.remove('bg-accent', 'bg-success', 'bg-outline-strong');
+          bar.classList.add(activeColor);
+        });
+      }
+
+      function syncRecorderUI() {
+        const sample = clonedVoiceIds[samplePersona];
+        if (recording) {
+          recordBtn.setAttribute('aria-pressed', 'true');
+          recordBtn.className = 'flex-1 inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+          recordBtnIcon.textContent = 'stop';
+          recordBtnLabel.textContent = 'Stop Recording';
+          resetSampleBtn.hidden = true;
+          dubStatusPill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm shrink-0';
+          dubStatusDot.className = 'w-2 h-2 rounded-full bg-accent';
+          dubStatusText.textContent = 'Recording';
+          nudgeSpeaker.textContent = 'Capturing ' + samplePersona + ' voice sample…';
+        } else if (sample) {
+          dubTimer.textContent = formatTimer(sample.sec || 10);
+          recordBtn.setAttribute('aria-pressed', 'false');
+          recordBtn.className = 'flex-1 inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+          recordBtnIcon.textContent = 'graphic_eq';
+          recordBtnLabel.textContent = sample.mode === 'cloned'
+            ? 'Voice Cloned (' + samplePersona + ')'
+            : 'Preset Active (' + samplePersona + ')';
+          resetSampleBtn.hidden = false;
+          dubStatusPill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0';
+          dubStatusDot.className = 'w-2 h-2 rounded-full bg-success';
+          dubStatusText.textContent = sample.mode === 'cloned' ? 'Cloned' : 'Dub ready';
+          resetWaveBars('bg-success');
+          updateSpeakerLabel();
+        } else {
+          dubTimer.textContent = formatTimer(0);
+          recordBtn.setAttribute('aria-pressed', 'false');
+          recordBtn.className = 'flex-1 inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-accent-container text-on-accent-container font-label text-label-lg transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+          recordBtnIcon.textContent = 'mic';
+          recordBtnLabel.textContent = 'Record Sample for ' + samplePersona;
+          resetSampleBtn.hidden = true;
+          dubStatusPill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm shrink-0';
+          dubStatusDot.className = 'w-2 h-2 rounded-full bg-outline-strong';
+          dubStatusText.textContent = 'No sample';
+          resetWaveBars('bg-outline-strong');
+          updateSpeakerLabel();
+        }
+      }
+
+      function blobToBase64(blob) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onloadend = function () {
+            const result = String(reader.result || '');
+            resolve(result.split(',')[1] || '');
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function uploadVoiceSample(blob, sec) {
+        cloneFeedback.hidden = false;
+        cloneFeedback.textContent = 'Uploading sample to Sarvam Voice Cloning API…';
+        try {
+          const audioBase64 = await blobToBase64(blob);
+          const res = await fetch('/api/voice-clone', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              audioBase64: audioBase64,
+              mimeType: blob.type || 'audio/webm',
+              persona: samplePersona,
+              language: currentLang
+            })
+          });
+          const data = await res.json();
+          clonedVoiceIds[samplePersona] = {
+            voice_id: data.voice_id || null,
+            fallback_speaker: data.fallback_speaker || 'priya',
+            mode: data.mode || 'preset_fallback',
+            sec: sec
+          };
+          localStorage.setItem('clonedVoiceIds', JSON.stringify(clonedVoiceIds));
+          cloneFeedback.textContent = data.message || 'Voice profile saved!';
+        } catch (err) {
+          clonedVoiceIds[samplePersona] = {
+            voice_id: null,
+            fallback_speaker: 'priya',
+            mode: 'preset_fallback',
+            sec: sec
+          };
+          localStorage.setItem('clonedVoiceIds', JSON.stringify(clonedVoiceIds));
+          cloneFeedback.textContent = 'Saved locally; using matched Bulbul preset speaker.';
+        }
+        syncRecorderUI();
+      }
+
+      function stopRecording() {
+        clearInterval(timerId);
+        clearInterval(waveId);
+        timerId = null;
+        waveId = null;
+        recording = false;
+
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        } else {
+          if (elapsedSec > 0) {
+            clonedVoiceIds[samplePersona] = {
+              voice_id: null,
+              fallback_speaker: 'priya',
+              mode: 'preset_fallback',
+              sec: elapsedSec
+            };
+            localStorage.setItem('clonedVoiceIds', JSON.stringify(clonedVoiceIds));
+          }
+          syncRecorderUI();
+        }
+      }
+
+      async function startRecording() {
+        elapsedSec = 0;
+        recordedChunks = [];
+        cloneFeedback.hidden = true;
+        recording = true;
+        dubTimer.textContent = formatTimer(0);
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+          try {
+            mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(mediaStream);
+            mediaRecorder.ondataavailable = function (e) {
+              if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+            };
+            mediaRecorder.onstop = function () {
+              const secCaptured = Math.max(1, elapsedSec);
+              const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+              if (mediaStream) {
+                mediaStream.getTracks().forEach(function (t) { t.stop(); });
+                mediaStream = null;
+              }
+              uploadVoiceSample(blob, secCaptured);
+            };
+            mediaRecorder.start();
+          } catch (err) {
+            cloneFeedback.hidden = false;
+            cloneFeedback.textContent = 'Mic unavailable — recording simulated timer with Bulbul preset fallback.';
+          }
+        }
+
+        syncRecorderUI();
+        waveBars.forEach(function (bar) {
+          bar.classList.remove('bg-outline-strong', 'bg-success');
+          bar.classList.add('bg-accent');
+        });
+        waveId = setInterval(function () {
+          waveBars.forEach(function (bar) {
+            bar.style.height = (6 + Math.floor(Math.random() * 20)) + 'px';
+          });
+        }, 160);
+        timerId = setInterval(function () {
+          elapsedSec += 1;
+          dubTimer.textContent = formatTimer(elapsedSec);
+          if (elapsedSec >= 10) {
+            stopRecording();
+          }
+        }, 1000);
+      }
+
+      function ensurePersonaButton(name) {
+        const exists = Array.from(personaGrid.querySelectorAll('.persona-chip')).some(function (c) {
+          return c.getAttribute('data-persona').toLowerCase() === name.toLowerCase();
+        });
+        if (exists) return;
+
+        const pBtn = document.createElement('button');
+        pBtn.setAttribute('data-persona', name);
+        pBtn.setAttribute('aria-pressed', 'false');
+        pBtn.type = 'button';
+        pBtn.className = 'persona-chip inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface';
+        pBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span><span data-design-text-token="label-lg"></span>';
+        pBtn.querySelector('[data-design-text-token="label-lg"]').textContent = name;
+        personaGrid.appendChild(pBtn);
+
+        const sBtn = document.createElement('button');
+        sBtn.setAttribute('data-sample-persona', name);
+        sBtn.setAttribute('aria-pressed', 'false');
+        sBtn.type = 'button';
+        sBtn.className = 'sample-persona-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface';
+        sBtn.innerHTML = '<span data-design-text-token="label-sm"></span>';
+        sBtn.querySelector('[data-design-text-token="label-sm"]').textContent = name;
+        samplePersonaGroup.appendChild(sBtn);
+      }
+
+      function selectPersona(name, skipFetch) {
+        currentPersona = name;
+        localStorage.setItem('selectedPersona', name);
+        ensurePersonaButton(name);
+        personaGrid.querySelectorAll('.persona-chip').forEach(function (c) {
+          const active = c.getAttribute('data-persona') === name;
+          c.setAttribute('aria-pressed', String(active));
+          c.className = active
+            ? 'persona-chip inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change'
+            : 'persona-chip inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface';
+        });
+        if (!skipFetch) fetchLiveNudge();
+      }
+
+      function selectSamplePersona(name) {
+        if (recording) return;
+        samplePersona = name;
+        samplePersonaGroup.querySelectorAll('.sample-persona-chip').forEach(function (c) {
+          const active = c.getAttribute('data-sample-persona') === name;
+          c.setAttribute('aria-pressed', String(active));
+          c.className = active
+            ? 'sample-persona-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'sample-persona-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface';
+        });
+        syncRecorderUI();
+      }
+
+      const CALIBRATION_LINES = {
+        English: '"Count every rupee thoughtfully, and pause for a moment before you spend."',
+        Hindi: '"हर रुपया सोच-समझकर गिनें, और खर्च करने से पहले थोड़ा रुकें।"',
+        Telugu: '"ప్రతి రూపాయిని ఆలోచించి లెక్కించండి, ఖర్చు చేసే ముందు ఒక్క క్షణం ఆగండి."',
+        Tamil: '"ஒவ்வொரு ரூபாயையும் யோசித்து எண்ணுங்கள், செலவு செய்வதற்கு முன் சற்று நில்லுங்கள்."',
+        Kannada: '"ಪ್ರತಿ ರೂಪಾಯಿಯನ್ನು ಯೋಚಿಸಿ ಎಣಿಸಿ, ಖರ್ಚು ಮಾಡುವ ಮೊದಲು ಒಂದು ಕ್ಷಣ ನಿಲ್ಲಿ."'
+      };
+      const calibrationLineEl = document.getElementById('calibration-line');
+
+      const langChips = document.querySelectorAll('.lang-chip');
+      function highlightLang(lang) {
+        if (calibrationLineEl) {
+          calibrationLineEl.textContent = CALIBRATION_LINES[lang] || CALIBRATION_LINES.English;
+        }
+        langChips.forEach(function (c) {
+          const active = c.getAttribute('data-lang') === lang;
+          c.setAttribute('aria-pressed', String(active));
+          c.className = active
+            ? 'lang-chip min-h-[40px] px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'lang-chip min-h-[40px] px-gutter-lg py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface';
+        });
+      }
+
+      langChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          currentLang = chip.getAttribute('data-lang');
+          localStorage.setItem('selectedLanguage', currentLang);
+          highlightLang(currentLang);
+          fetchLiveNudge();
+        });
+      });
+
+      personaGrid.addEventListener('click', function (e) {
+        const chip = e.target.closest('.persona-chip');
+        if (!chip) return;
+        selectPersona(chip.getAttribute('data-persona'));
+      });
+
+      samplePersonaGroup.addEventListener('click', function (e) {
+        const chip = e.target.closest('.sample-persona-chip');
+        if (!chip) return;
+        selectSamplePersona(chip.getAttribute('data-sample-persona'));
+      });
+
+      toggleAddBtn.addEventListener('click', function () {
+        const isHidden = customForm.hidden;
+        customForm.hidden = !isHidden;
+        toggleAddBtn.setAttribute('aria-expanded', String(isHidden));
+        if (isHidden) customInput.focus();
+      });
+
+      customForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const rawName = customInput.value.trim();
+        if (!rawName) return;
+        ensurePersonaButton(rawName);
+        selectPersona(rawName);
+        selectSamplePersona(rawName);
+        customInput.value = '';
+        customForm.hidden = true;
+        toggleAddBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      recordBtn.addEventListener('click', function () {
+        if (recording) stopRecording();
+        else startRecording();
+      });
+
+      resetSampleBtn.addEventListener('click', function () {
+        clearInterval(timerId);
+        clearInterval(waveId);
+        recording = false;
+        elapsedSec = 0;
+        delete clonedVoiceIds[samplePersona];
+        localStorage.setItem('clonedVoiceIds', JSON.stringify(clonedVoiceIds));
+        cloneFeedback.hidden = true;
+        syncRecorderUI();
+      });
+
+      // Initialize from localStorage
+      highlightLang(currentLang);
+      selectPersona(currentPersona, true);
+      selectSamplePersona(samplePersona);
+      fetchLiveNudge();
+    })();
+  </script>
+</body></html>
