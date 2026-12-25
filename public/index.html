@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paper Paisa — Home</title>
+  <title>Paper Paisa — Tactile Cash-Counting Simulator</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -111,185 +111,128 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .cash-stage {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    .note-card {
+      touch-action: none;
+      user-select: none;
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      cursor: grab;
+      /* Crisp wafer-thin paper shadow — no thick slab rims */
+      box-shadow:
+        0 1px 2px rgba(26, 26, 26, 0.06),
+        0 8px 20px rgba(26, 26, 26, 0.10);
+    }
+    .note-card:active {
+      cursor: grabbing;
+    }
+    /* Ultra-subtle cotton-paper fiber sheen */
+    .paper-texture {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image:
+        radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 35%), rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(26, 26, 26, 0.02) 100%),
+        repeating-linear-gradient(0deg, rgba(26, 26, 26, 0.01) 0px, rgba(26, 26, 26, 0.01) 1px, transparent 1px, transparent 3px);
+      mix-blend-mode: soft-light;
+    }
+    .paper-edge-glint {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.45);
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col relative pb-[112px]">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col relative pb-gutter-xl">
 
-    <!-- Top App Bar -->
-    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
-      <div class="flex items-center gap-gutter-sm shrink-0">
-        <div class="w-[32px] h-[32px] rounded-sm bg-surface-container border border-outline flex items-center justify-center text-accent shrink-0" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="6" width="18" height="12" rx="2"></rect>
-            <circle cx="12" cy="12" r="2.5"></circle>
-            <path d="M7 9.5h.01M17 14.5h.01"></path>
-          </svg>
-        </div>
-        <h1 class="font-headline text-headline-lg-mobile text-on-surface tracking-tight whitespace-nowrap">
-          <span data-design-text-token="headline-lg-mobile">Paper Paisa</span>
-        </h1>
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <!-- COMPONENT: button-icon -->
+      <a href="expenses.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="View Spends & SMS" class="inline-flex items-center justify-center w-[48px] h-[48px] rounded-full bg-surface-container border border-outline text-on-surface transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+      </a>
+
+      <!-- Live Progress Pill -->
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline shadow-[0_2px_8px_rgba(26,26,26,0.04)]">
+        <span class="w-[8px] h-[8px] rounded-full bg-success" aria-hidden="true"></span>
+        <span id="progress-pill-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Counted: ₹0 / ₹500</span>
       </div>
 
-      <!-- COMPONENT: chip-with-icon -->
-      <a href="voice.html" aria-label="Configure Family Voice" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
-        <span class="material-symbols-outlined text-[14px] text-success" aria-hidden="true">lock</span>
-        <span data-design-text-token="label-sm">Privacy: On-Device</span>
-      </a>
+      <!-- Portrait/Landscape Orientation Toggle -->
+      <!-- COMPONENT: button-icon -->
+      <button id="orientation-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle portrait or landscape note orientation" aria-pressed="true" class="inline-flex items-center justify-center w-[48px] h-[48px] rounded-full bg-surface-container border border-outline text-on-surface transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0">
+        <span id="orientation-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">screen_rotation</span>
+      </button>
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-section">
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col justify-between gap-gutter-md">
 
-      <!-- Summary Header: Dual Metric Cards -->
-      <section aria-label="Spend summary" class="grid grid-cols-2 gap-gutter-md items-stretch">
-        <!-- COMPONENT: card-elevated -->
-        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col justify-between gap-gutter-xs">
-          <header class="flex items-center justify-between gap-gutter-xs">
-            <h2 data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Today&#39;s Spend</h2>
-            <span class="w-[8px] h-[8px] rounded-full bg-accent" aria-hidden="true"></span>
-          </header>
-          <div>
-            <p id="today-spend-value" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">₹2,000</p>
-          </div>
-        </article>
-
-        <!-- COMPONENT: card-elevated -->
-        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col justify-between gap-gutter-xs">
-          <header class="flex items-center justify-between gap-gutter-xs">
-            <h2 data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">This Month</h2>
-          </header>
-          <div>
-            <p id="month-spend-value" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">₹18,450</p>
-          </div>
-        </article>
+      <!-- Denomination Selector (Segmented Pill Bar) -->
+      <section aria-label="Denomination selector" class="flex flex-col gap-gutter-xs">
+        <div class="w-full bg-surface-container border border-outline rounded-full p-[4px] grid grid-cols-4 gap-[4px]" role="tablist">
+          <button data-denom="all500" role="tab" aria-selected="false" type="button" class="denom-tab min-h-[40px] px-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+            <span data-design-text-token="label-sm">All ₹500</span>
+          </button>
+          <button data-denom="all100" role="tab" aria-selected="true" type="button" class="denom-tab min-h-[40px] px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">All ₹100</span>
+          </button>
+          <button data-denom="all10" role="tab" aria-selected="false" type="button" class="denom-tab min-h-[40px] px-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+            <span data-design-text-token="label-sm">All ₹10</span>
+          </button>
+          <button data-denom="mix" role="tab" aria-selected="false" type="button" class="denom-tab min-h-[40px] px-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+            <span data-design-text-token="label-sm">Mix</span>
+          </button>
+        </div>
+        <p id="stack-breakdown-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center tabular-nums"></p>
       </section>
 
-      <!-- On-Device SMS Sync Card -->
-      <!-- COMPONENT: card-action -->
-      <section aria-label="On-device SMS sync">
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col gap-gutter-md">
-          <header class="flex items-center justify-between gap-gutter-md">
-            <div class="flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">verified_user</span>
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Read Bank SMS Locally</h2>
-            </div>
+      <!-- Main Interactive Centerpiece (Cash Bunch) -->
+      <section aria-label="Cash bunch simulator" class="flex-1 flex flex-col items-center justify-center gap-gutter-md">
+        <!-- Directional Swipe Cue -->
+        <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">west</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Swipe left to count</span>
+        </div>
 
-            <!-- COMPONENT: toggle-standard -->
-            <button id="sms-toggle-btn" data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Read Bank SMS Locally" class="relative inline-flex items-center shrink-0 w-[52px] h-8 rounded-full bg-success p-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-              <span id="sms-toggle-thumb" class="inline-block w-[24px] h-[24px] rounded-full bg-on-success translate-x-[20px] transition-transform duration-state-change ease-state-change shadow-sm"></span>
-            </button>
-          </header>
+        <!-- 3D-Layered Vertical Stack Container -->
+        <div id="cash-stack-stage" class="cash-stage relative w-full h-[464px] flex items-center justify-center overflow-visible">
+          <!-- Note cards injected dynamically -->
+        </div>
+      </section>
 
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
-            Filtered on your phone only. Personal chats and OTPs never leave your device.
+      <!-- Floating Subtle Toast / Speech Bubble Preview -->
+      <div id="nudge-bubble" class="bg-surface-container border border-outline rounded-lg px-gutter-lg py-gutter-md shadow-[0_4px_16px_rgba(26,26,26,0.06)] flex items-start gap-gutter-md">
+        <button id="replay-nudge-btn" type="button" aria-label="Play spoken nudge" class="w-[36px] h-[36px] rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="nudge-speaker" data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-container">Mom • English</span>
+            <a href="voice.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface inline-flex items-center gap-gutter-xs shrink-0">
+              <span>Voice</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+          <p id="nudge-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            Swipe the first note to hear a live family reaction.
           </p>
-
-          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline">
-            <button id="simulate-sms-btn" type="button" class="inline-flex items-center gap-gutter-sm min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline text-on-surface transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-              <span class="material-symbols-outlined text-[15px] text-on-accent-container" aria-hidden="true">sms</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">₹1,000 • Swiggy • Auto-detected</span>
-            </button>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-container">Simulate SMS</span>
-          </footer>
-        </article>
-      </section>
-
-      <!-- Manual Expense Entry -->
-      <section aria-label="Manual expense entry" class="bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between">
-          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Add Expense</h2>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Manual entry</span>
         </div>
-
-        <form id="manual-expense-form" class="flex items-center gap-gutter-sm">
-          <!-- COMPONENT: input-field-icon -->
-          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex items-center flex-1 min-h-[48px] bg-surface border border-outline rounded-full px-gutter-lg gap-gutter-xs focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors duration-state-change">
-            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant select-none" aria-hidden="true">₹</span>
-            <input id="manual-amount-input" type="number" inputmode="numeric" min="1" placeholder="Amount" aria-label="Expense amount in rupees" class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 tabular-nums">
-          </label>
-
-          <!-- COMPONENT: button-icon -->
-          <button id="manual-add-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Add expense" class="inline-flex items-center justify-center shrink-0 w-[48px] h-[48px] rounded-full bg-surface-container border border-outline text-on-surface transition-transform duration-state-change active:scale-95 hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
-          </button>
-        </form>
-
-        <!-- Category Chips -->
-        <div id="category-chips" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs" role="group" aria-label="Expense category">
-          <button data-category="Food" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
-            <span data-design-text-token="label-sm">Food</span>
-          </button>
-          <button data-category="Grocery" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
-            <span data-design-text-token="label-sm">Grocery</span>
-          </button>
-          <button data-category="Travel" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
-            <span data-design-text-token="label-sm">Travel</span>
-          </button>
-          <button data-category="Bills" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
-            <span data-design-text-token="label-sm">Bills</span>
-          </button>
-          <button data-category="Other" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
-            <span data-design-text-token="label-sm">Other</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Recent Spends List -->
-      <section aria-label="Recent spends" class="flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between px-gutter-xs">
-          <div class="flex flex-col">
-            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Today&#39;s Spends</h2>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tap any row for a live family voice nudge</span>
-          </div>
-          <span id="spend-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 entries</span>
-        </div>
-
-        <ul id="recent-spends-list" class="bg-surface-container border border-outline rounded-lg divide-y divide-outline overflow-hidden shadow-[0_2px_10px_rgba(26,26,26,0.04)]"></ul>
-      </section>
+      </div>
 
     </main>
-
-    <!-- Floating Nudge Toast Bubble -->
-    <div id="nudge-toast" hidden role="status" aria-live="polite" class="fixed bottom-[86px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] z-40 bg-surface-container border border-outline rounded-lg px-gutter-lg py-gutter-md shadow-[0_12px_28px_rgba(26,26,26,0.14)] flex items-start gap-gutter-md transition-all duration-surface-enter">
-      <div class="w-[36px] h-[36px] rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
-        <span id="nudge-toast-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
-      </div>
-      <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <span id="nudge-toast-speaker" data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-container truncate">Mom • English</span>
-          <button id="nudge-toast-close" type="button" aria-label="Close nudge" class="text-on-surface-variant hover:text-on-surface shrink-0">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
-          </button>
-        </div>
-        <p id="nudge-toast-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty"></p>
-      </div>
-    </div>
-
-    <!-- Sticky Primary CTA Button (Bottom) -->
-    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 px-page-margin pb-gutter-lg pt-gutter-md bg-gradient-to-t from-surface via-surface to-transparent flex items-center gap-gutter-sm">
-      <!-- COMPONENT: button-primary -->
-      <a id="see-as-rupees-btn" href="counting.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_4px_16px_rgba(26,26,26,0.16)] transition-transform duration-state-change ease-state-change active:scale-[0.98] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
-        <span id="see-as-rupees-label" data-design-text-token="label-lg">See as Rupees</span>
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-      </a>
-      <a href="voice.html" aria-label="Family Voice Settings" class="inline-flex items-center justify-center w-[52px] h-[52px] rounded-full bg-surface-container border border-outline text-on-surface shadow-[0_4px_12px_rgba(26,26,26,0.08)] hover:bg-surface-container-low transition-colors duration-state-change shrink-0">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
-      </a>
-    </div>
-
   </div>
 
   <script>
     (function () {
-      const DEFAULT_EXPENSES = [
-        { id: 'exp-1', title: 'Swiggy', category: 'Food', amount: 500, time: '1:14 PM', isSplit: false },
-        { id: 'exp-2', title: 'BigBasket', category: 'Grocery', amount: 1200, time: '11:05 AM', isSplit: true },
-        { id: 'exp-3', title: 'Namma Metro', category: 'Travel', amount: 300, time: '9:30 AM', isSplit: false }
-      ];
-
       const LANG_CODE_MAP = {
         English: 'en-IN',
         Hindi: 'hi-IN',
@@ -298,106 +241,101 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         Kannada: 'kn-IN'
       };
 
-      const categoryIcons = {
-        Food: 'restaurant',
-        Grocery: 'shopping_basket',
-        Travel: 'directions_subway',
-        Bills: 'receipt_long',
-        Other: 'payments'
+      const params = new URLSearchParams(window.location.search);
+      const activeExpense = JSON.parse(localStorage.getItem('activeExpense') || 'null') || {
+        title: 'Swiggy',
+        category: 'Food',
+        amount: 1200
       };
+      const urlAmount = parseInt(params.get('amount'), 10);
+      const rawTarget = Number.isFinite(urlAmount) && urlAmount > 0
+        ? urlAmount
+        : (Number(activeExpense.amount) || 1200);
+      // Pure local rounding to nearest ₹10 so stacks always use ₹100 & ₹10 notes only
+      const TARGET_TOTAL = Math.max(10, Math.round(rawTarget / 10) * 10);
+      const ROUND_PERSONAS = ['Mom', 'Dad', 'Grandma', 'Grandpa'];
+      const currentPersona = localStorage.getItem('selectedPersona') || 'Mom';
+      const isMultipleMode = currentPersona === 'Multiple';
+      let roundIndex = 0;
+      let activeSpeakingPersona = isMultipleMode ? ROUND_PERSONAS[0] : currentPersona;
 
-      // Shared localStorage state
-      let expenses = JSON.parse(localStorage.getItem('expenses') || 'null') || DEFAULT_EXPENSES;
-      let todayTotal = Number(localStorage.getItem('todayTotal'));
-      if (!Number.isFinite(todayTotal) || todayTotal <= 0) {
-        todayTotal = expenses.reduce(function (sum, e) { return sum + (Number(e.amount) || 0); }, 0);
-      }
-      let monthTotal = Number(localStorage.getItem('monthTotal'));
-      if (!Number.isFinite(monthTotal) || monthTotal <= 0) {
-        monthTotal = 18450;
-      }
-      let activeExpense = JSON.parse(localStorage.getItem('activeExpense') || 'null') || expenses[0];
-      let selectedCategory = 'Food';
+      const currentLang = localStorage.getItem('selectedLanguage') || 'English';
+      const todayTotal = Number(localStorage.getItem('todayTotal')) || TARGET_TOTAL;
+
+      let currentMode = 'all100';
+      let isPortrait = true;
+      let notes = [];
+      let totalNotesInStack = 0;
+      let countedAmount = 0;
+      let countedDenoms = [];
+      let startedNudgeFired = false;
+      let halfwayNudgeFired = false;
+      let doneNudgeFired = false;
+      let lastNudgeText = '';
       let currentAudio = null;
-      let toastTimer = null;
 
-      function persistState() {
-        localStorage.setItem('expenses', JSON.stringify(expenses));
-        localStorage.setItem('todayTotal', String(todayTotal));
-        localStorage.setItem('monthTotal', String(monthTotal));
-        localStorage.setItem('activeExpense', JSON.stringify(activeExpense));
+      const stage = document.getElementById('cash-stack-stage');
+      const progressText = document.getElementById('progress-pill-text');
+      const breakdownLabel = document.getElementById('stack-breakdown-label');
+      const nudgeSpeaker = document.getElementById('nudge-speaker');
+      const nudgeText = document.getElementById('nudge-text');
+      const replayNudgeBtn = document.getElementById('replay-nudge-btn');
+
+      function updateSpeakerBadge() {
+        if (isMultipleMode) {
+          nudgeSpeaker.textContent = activeSpeakingPersona + ' (Round ' + ((roundIndex % ROUND_PERSONAS.length) + 1) + '/' + ROUND_PERSONAS.length + ') • ' + currentLang;
+        } else {
+          nudgeSpeaker.textContent = currentPersona + ' • ' + currentLang;
+        }
       }
-
-      persistState();
+      updateSpeakerBadge();
 
       function formatINR(num) {
         return '₹' + Number(num || 0).toLocaleString('en-IN');
       }
 
-      // On-device SMS regex parser (pure JS, zero LLM)
-      function parseBankSms(smsText) {
-        const amtMatch = smsText.match(/(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d{1,2})?)/i);
-        const merchantMatch = smsText.match(/(?:to|at|towards)\s+([A-Za-z0-9 &.'-]+?)(?:\s+(?:on|via|Ref|UPI|Avl)|\.|$)/i);
-        const amount = amtMatch ? Math.round(parseFloat(amtMatch[1].replace(/,/g, ''))) : 1000;
-        const merchant = merchantMatch ? merchantMatch[1].trim() : 'Swiggy';
-        return { amount, merchant, category: /swiggy|zomato|cafe|food/i.test(merchant) ? 'Food' : 'Other' };
-      }
-
-      const todayEl = document.getElementById('today-spend-value');
-      const monthEl = document.getElementById('month-spend-value');
-      const countEl = document.getElementById('spend-count-label');
-      const listEl = document.getElementById('recent-spends-list');
-      const seeAsRupeesBtn = document.getElementById('see-as-rupees-btn');
-      const seeAsRupeesLabel = document.getElementById('see-as-rupees-label');
-
-      const toastEl = document.getElementById('nudge-toast');
-      const toastSpeaker = document.getElementById('nudge-toast-speaker');
-      const toastText = document.getElementById('nudge-toast-text');
-      const toastClose = document.getElementById('nudge-toast-close');
-
-      toastClose.addEventListener('click', function () {
-        toastEl.hidden = true;
-      });
-
-      function updateCTA() {
-        const amt = activeExpense ? activeExpense.amount : 500;
-        seeAsRupeesLabel.textContent = 'See ' + formatINR(amt) + ' as Rupees';
-        seeAsRupeesBtn.href = 'counting.html?amount=' + encodeURIComponent(amt);
-      }
-
-      function renderSummary() {
-        todayEl.textContent = formatINR(todayTotal);
-        monthEl.textContent = formatINR(monthTotal);
-        countEl.textContent = expenses.length + (expenses.length === 1 ? ' entry' : ' entries');
-        updateCTA();
-      }
-
-      function showToast(speakerLabel, message) {
-        toastSpeaker.textContent = speakerLabel;
-        toastText.textContent = message;
-        toastEl.hidden = false;
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastEl.hidden = true;
-        }, 9000);
-      }
-
-      async function playVoiceAudio(text, language, persona) {
+      function playFlickSound() {
         try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const bufferSize = Math.floor(ctx.sampleRate * 0.045);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1800;
+          const gain = ctx.createGain();
+          gain.gain.value = 0.25;
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start();
+        } catch (e) {}
+      }
+
+      async function speakNudge(text) {
+        try {
+          if (!text) return;
           if (currentAudio) {
             currentAudio.pause();
             currentAudio = null;
           }
           const clonedVoiceIds = JSON.parse(localStorage.getItem('clonedVoiceIds') || '{}');
-          const voiceMeta = clonedVoiceIds[persona] || {};
+          const voiceMeta = clonedVoiceIds[activeSpeakingPersona] || {};
           const res = await fetch('/api/tts', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               text: text,
-              language: language,
-              language_code: LANG_CODE_MAP[language] || 'en-IN',
-              persona: persona,
+              language: currentLang,
+              language_code: LANG_CODE_MAP[currentLang] || 'en-IN',
+              persona: activeSpeakingPersona,
               speaker: voiceMeta.fallback_speaker || undefined,
               voice_id: voiceMeta.voice_id || undefined
             })
@@ -408,167 +346,339 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             currentAudio = new Audio('data:audio/wav;base64,' + data.audio);
             currentAudio.play().catch(function () {});
           }
-        } catch (err) {
-          console.warn('TTS playback skipped:', err);
-        }
+        } catch (e) {}
       }
 
-      const ROUND_PERSONAS = ['Mom', 'Dad', 'Grandma', 'Grandpa'];
-      let homeRoundIdx = 0;
-
-      async function triggerNudgeForExpense(exp) {
-        const selected = localStorage.getItem('selectedPersona') || 'Mom';
-        const persona = selected === 'Multiple'
-          ? ROUND_PERSONAS[homeRoundIdx++ % ROUND_PERSONAS.length]
-          : selected;
-        const language = localStorage.getItem('selectedLanguage') || 'English';
-        showToast(persona + ' • ' + language, 'Thinking…');
-
+      async function fetchAndSpeakNudge(stageLabel) {
         try {
+          if (isMultipleMode) {
+            activeSpeakingPersona = ROUND_PERSONAS[roundIndex % ROUND_PERSONAS.length];
+            updateSpeakerBadge();
+          } else {
+            activeSpeakingPersona = currentPersona;
+          }
+          nudgeText.textContent = 'Listening to ' + activeSpeakingPersona + '…';
           const res = await fetch('/api/nudge', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              merchant: exp.title,
-              category: exp.category,
-              amount: exp.amount,
-              persona: persona,
-              language: language,
-              todayTotal: todayTotal
+              merchant: activeExpense.title || 'Swiggy',
+              category: activeExpense.category || 'Food',
+              amount: TARGET_TOTAL,
+              persona: activeSpeakingPersona,
+              language: currentLang,
+              todayTotal: todayTotal,
+              stage: stageLabel
             })
           });
           const data = await res.json();
-          const line = data.text || (formatINR(exp.amount) + ' on ' + exp.title + '? Think twice!');
-          showToast(persona + ' • ' + language, '"' + line + '"');
-          playVoiceAudio(line, language, persona);
-        } catch (err) {
-          showToast(persona + ' • ' + language, 'Could not reach Sarvam nudge server.');
-        }
-      }
-
-      function renderExpenses() {
-        listEl.innerHTML = '';
-        expenses.forEach(function (exp) {
-          const isActive = activeExpense && activeExpense.id === exp.id;
-          const icon = categoryIcons[exp.category] || 'payments';
-          const li = document.createElement('li');
-          li.tabIndex = 0;
-          li.setAttribute('role', 'button');
-          li.setAttribute('aria-label', exp.title + ' ' + formatINR(exp.amount) + ' — tap for voice nudge');
-          li.className = 'px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ' + (isActive ? 'bg-accent-container/40' : '');
-          li.innerHTML =
-            '<div class="flex items-center gap-gutter-md min-w-0">' +
-              '<div class="w-[40px] h-[40px] rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">' +
-                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">' + icon + '</span>' +
-              '</div>' +
-              '<div class="flex flex-col min-w-0">' +
-                '<div class="flex items-center gap-gutter-sm">' +
-                  '<span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">' + exp.title + '</span>' +
-                  (exp.isSplit ? '<span data-design-text-token="label-sm" class="px-gutter-sm py-[2px] rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Split</span>' : '') +
-                '</div>' +
-                '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">' + exp.category + ' • ' + exp.time + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="flex items-center gap-gutter-sm shrink-0">' +
-              '<span class="material-symbols-outlined text-[16px] text-accent opacity-70" aria-hidden="true">volume_up</span>' +
-              '<span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">' + formatINR(exp.amount) + '</span>' +
-            '</div>';
-
-          function onSelect() {
-            activeExpense = exp;
-            persistState();
-            updateCTA();
-            renderExpenses();
-            triggerNudgeForExpense(exp);
+          lastNudgeText = data.text || (formatINR(TARGET_TOTAL) + ' in real notes—feel it yet?');
+          nudgeText.textContent = '"' + lastNudgeText + '"';
+          speakNudge(lastNudgeText);
+          if (isMultipleMode) {
+            roundIndex = (roundIndex + 1) % ROUND_PERSONAS.length;
           }
-
-          li.addEventListener('click', onSelect);
-          li.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              onSelect();
-            }
-          });
-          listEl.appendChild(li);
-        });
+        } catch (e) {
+          nudgeText.textContent = 'Count each note slowly—feel the spend!';
+        }
       }
 
-      // SMS Toggle
-      const smsToggleBtn = document.getElementById('sms-toggle-btn');
-      const smsToggleThumb = document.getElementById('sms-toggle-thumb');
-      smsToggleBtn.addEventListener('click', function () {
-        const isOn = smsToggleBtn.getAttribute('aria-checked') === 'true';
-        const next = !isOn;
-        smsToggleBtn.setAttribute('aria-checked', String(next));
-        if (next) {
-          smsToggleBtn.classList.remove('bg-surface-container-high', 'border', 'border-outline-strong');
-          smsToggleBtn.classList.add('bg-success');
-          smsToggleThumb.classList.remove('bg-surface-container', 'translate-x-0', 'w-[22px]', 'h-[22px]');
-          smsToggleThumb.classList.add('bg-on-success', 'translate-x-[20px]', 'w-[24px]', 'h-[24px]');
+      replayNudgeBtn.addEventListener('click', function () {
+        if (lastNudgeText) {
+          speakNudge(lastNudgeText);
         } else {
-          smsToggleBtn.classList.remove('bg-success');
-          smsToggleBtn.classList.add('bg-surface-container-high', 'border', 'border-outline-strong');
-          smsToggleThumb.classList.remove('bg-on-success', 'translate-x-[20px]', 'w-[24px]', 'h-[24px]');
-          smsToggleThumb.classList.add('bg-surface-container', 'translate-x-0', 'w-[22px]', 'h-[22px]');
+          fetchAndSpeakNudge('manual');
         }
       });
 
-      function addExpenseRow(title, category, amount, isSplit, autoNudge) {
-        const exp = {
-          id: 'exp-' + Date.now(),
-          title: title,
-          category: category,
-          amount: amount,
-          time: 'Just now',
-          isSplit: Boolean(isSplit)
-        };
-        expenses.unshift(exp);
-        todayTotal += amount;
-        monthTotal += amount;
-        activeExpense = exp;
-        persistState();
-        renderSummary();
-        renderExpenses();
-        if (autoNudge) {
-          triggerNudgeForExpense(exp);
+      // Pure JS denomination math using ₹500, ₹100 & ₹10 notes
+      function buildNotes(mode) {
+        countedAmount = 0;
+        countedDenoms = [];
+        startedNudgeFired = false;
+        halfwayNudgeFired = false;
+        doneNudgeFired = false;
+        notes = [];
+
+        let count500 = 0;
+        let count100 = 0;
+        let count10 = 0;
+
+        if (mode === 'all500') {
+          count500 = Math.floor(TARGET_TOTAL / 500);
+          const rem = TARGET_TOTAL % 500;
+          count100 = Math.floor(rem / 100);
+          count10 = Math.floor((rem % 100) / 10);
+        } else if (mode === 'all100') {
+          count100 = Math.floor(TARGET_TOTAL / 100);
+          count10 = Math.floor((TARGET_TOTAL % 100) / 10);
+        } else if (mode === 'all10') {
+          count10 = Math.floor(TARGET_TOTAL / 10);
+        } else {
+          // Smart Mix: blend ₹500, ₹100 & ₹10 so you feel a realistic stack
+          if (TARGET_TOTAL >= 600) {
+            count500 = Math.floor((TARGET_TOTAL - 200) / 500);
+            const after500 = TARGET_TOTAL - count500 * 500;
+            count100 = Math.max(0, Math.floor(after500 / 100) - 1);
+            count10 = Math.floor((after500 - count100 * 100) / 10);
+          } else if (TARGET_TOTAL >= 200) {
+            count100 = Math.floor(TARGET_TOTAL / 100) - 1;
+            count10 = Math.floor((TARGET_TOTAL - count100 * 100) / 10);
+          } else {
+            count100 = Math.floor(TARGET_TOTAL / 100);
+            count10 = Math.floor((TARGET_TOTAL % 100) / 10);
+          }
+        }
+
+        for (let k = 0; k < count500; k++) {
+          notes.push({ denom: 500, serial: '7GH ' + String(501200 + k) });
+        }
+        for (let i = 0; i < count100; i++) {
+          notes.push({ denom: 100, serial: '4AB ' + String(829100 + i) });
+        }
+        for (let j = 0; j < count10; j++) {
+          notes.push({ denom: 10, serial: '9CD ' + String(104200 + j) });
+        }
+
+        totalNotesInStack = notes.length;
+        const parts = [];
+        if (count500 > 0) parts.push(count500 + ' × ₹500');
+        if (count100 > 0) parts.push(count100 + ' × ₹100');
+        if (count10 > 0) parts.push(count10 + ' × ₹10');
+        breakdownLabel.textContent = (activeExpense.title || 'Expense') + ' • ' + parts.join(' + ') + ' (' + totalNotesInStack + ' notes)';
+
+        updateProgress();
+        renderStack();
+      }
+
+      function updateProgress() {
+        progressText.textContent = 'Counted: ' + formatINR(countedAmount) + ' / ' + formatINR(TARGET_TOTAL);
+      }
+
+      function createNoteElement(note, stackIndex) {
+        const is500 = note.denom === 500;
+        const is100 = note.denom === 100;
+        const imgSrc = is500 ? 'note-500.png' : (is100 ? 'note-100.png' : 'note-10.png');
+        const imgAlt = is500
+          ? 'Indian 500 Rupee currency note'
+          : (is100 ? 'Indian 100 Rupee currency note' : 'Indian 10 Rupee currency note');
+        const borderClass = is500
+          ? 'border-[#C9C6BE] bg-[#ECEBE6]'
+          : (is100 ? 'border-note-100-border bg-note-100' : 'border-note-10-border bg-note-10');
+
+        // Exact aspect-matched dimensions (real Indian note proportions, zero cropping)
+        const dims = is500
+          ? { pw: 194, ph: 440, lw: 368, lh: 162 }
+          : (is100
+              ? { pw: 202, ph: 433, lw: 356, lh: 166 }
+              : { pw: 208, ph: 406, lw: 344, lh: 176 });
+
+        const depthOffset = Math.min(stackIndex, 5);
+        // Tight, thin paper stacking — clean neat edges, zero intrusion
+        const translateY = depthOffset * 2;
+        const translateX = depthOffset * 0.6;
+        const translateZ = -depthOffset * 2;
+        const scale = 1 - depthOffset * 0.008;
+        const rotateZ = depthOffset === 0 ? 0 : (depthOffset % 2 === 0 ? 0.35 : -0.35);
+
+        const card = document.createElement('div');
+        card.className = 'note-card absolute rounded-[6px] border overflow-hidden flex items-center justify-center ' + borderClass;
+        card.style.width = (isPortrait ? dims.pw : dims.lw) + 'px';
+        card.style.height = (isPortrait ? dims.ph : dims.lh) + 'px';
+        card.style.zIndex = String(100 - stackIndex);
+        card.style.transform = 'translate3d(' + translateX + 'px, ' + translateY + 'px, ' + translateZ + 'px) scale(' + scale + ') rotateZ(' + rotateZ + 'deg)';
+        card.style.transition = stackIndex === 0
+          ? 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out'
+          : 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+
+        const imgHtml = isPortrait
+          ? '<img src="' + imgSrc + '" alt="' + imgAlt + '" class="w-full h-full object-contain pointer-events-none select-none" draggable="false">'
+          : '<img src="' + imgSrc + '" alt="' + imgAlt + '" style="width:' + dims.lh + 'px;height:' + dims.lw + 'px;max-width:none;" class="object-contain -rotate-90 pointer-events-none select-none" draggable="false">';
+
+        const textureHtml =
+          '<div class="paper-texture"></div>' +
+          '<div class="paper-edge-glint"></div>';
+
+        const stampHtml =
+          '<div class="counted-stamp pointer-events-none opacity-0 transition-opacity duration-100 absolute inset-0 flex items-center justify-center bg-primary/15">' +
+            '<span class="px-gutter-md py-gutter-xs rounded-sm bg-success text-on-success font-label text-label-lg tracking-wider -rotate-12 shadow-md">COUNTED ✓</span>' +
+          '</div>';
+
+        card.innerHTML = imgHtml + textureHtml + stampHtml;
+
+        if (stackIndex === 0) {
+          attachSwipeHandlers(card, note);
+        }
+        return card;
+      }
+
+      function attachSwipeHandlers(card, note) {
+        let startX = 0;
+        let startY = 0;
+        let currentX = 0;
+        let currentY = 0;
+        let lastX = 0;
+        let lastTime = 0;
+        let velocityX = 0;
+        let dragging = false;
+        const stamp = card.querySelector('.counted-stamp');
+
+        function onPointerDown(e) {
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          lastX = e.clientX;
+          lastTime = performance.now();
+          currentX = 0;
+          currentY = 0;
+          velocityX = 0;
+          card.style.transition = 'box-shadow 120ms ease-out';
+          card.style.transform = 'translate3d(0px, -2px, 14px) scale(1.012)';
+          card.style.boxShadow = '0 14px 28px rgba(26, 26, 26, 0.16)';
+          if (card.setPointerCapture) card.setPointerCapture(e.pointerId);
+        }
+
+        function onPointerMove(e) {
+          if (!dragging) return;
+          const now = performance.now();
+          const dt = Math.max(8, now - lastTime);
+          velocityX = (e.clientX - lastX) / dt; // px/ms
+          lastX = e.clientX;
+          lastTime = now;
+
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          currentX = Math.min(24, dx);
+          currentY = Math.max(-18, Math.min(36, dy * 0.25));
+
+          const progress = Math.min(1, Math.max(0, -currentX / 100));
+          const tiltZ = currentX * 0.065;
+          const tiltY = Math.min(18, Math.max(-12, -currentX * 0.1));
+          const dropY = currentY + Math.abs(currentX) * 0.06;
+
+          card.style.setProperty('--sheen-x', Math.max(10, Math.min(90, 50 + currentX * 0.22)) + '%');
+          card.style.setProperty('--sheen-y', Math.max(10, Math.min(85, 35 + dy * 0.12)) + '%');
+
+          card.style.transition = 'none';
+          card.style.transform =
+            'translate3d(' + currentX + 'px, ' + dropY + 'px, 14px) scale(1.012) rotateY(' + tiltY + 'deg) rotateZ(' + tiltZ + 'deg)';
+          if (stamp) stamp.style.opacity = String(progress);
+        }
+
+        function onPointerUp() {
+          if (!dragging) return;
+          dragging = false;
+          // Trigger on either enough drag distance OR a snappy quick flick
+          if (currentX < -68 || velocityX < -0.55) {
+            flickTopNote(card, note, velocityX);
+          } else {
+            card.style.transition = 'transform 340ms cubic-bezier(0.22, 1.32, 0.36, 1), box-shadow 220ms ease-out';
+            card.style.transform = 'translate3d(0px, 0px, 0px) scale(1) rotateY(0deg) rotateZ(0deg)';
+            card.style.boxShadow = '';
+            card.style.setProperty('--sheen-x', '50%');
+            card.style.setProperty('--sheen-y', '35%');
+            if (stamp) stamp.style.opacity = '0';
+          }
+        }
+
+        card.addEventListener('pointerdown', onPointerDown);
+        card.addEventListener('pointermove', onPointerMove);
+        card.addEventListener('pointerup', onPointerUp);
+        card.addEventListener('pointercancel', onPointerUp);
+      }
+
+      function flickTopNote(card, note, velocityX) {
+        const stamp = card.querySelector('.counted-stamp');
+        if (stamp) stamp.style.opacity = '1';
+        playFlickSound();
+
+        const extraSpeed = Math.min(160, Math.max(0, -(velocityX || 0) * 120));
+        const launchX = -(330 + extraSpeed);
+        card.style.transition = 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease-out';
+        card.style.transform = 'translate3d(' + launchX + 'px, 42px, 32px) rotateY(16deg) rotateZ(-16deg) scale(0.96)';
+        card.style.opacity = '0';
+
+        // Gently lift the next note beneath it into active position
+        const nextCard = card.previousElementSibling;
+        if (nextCard && nextCard.classList.contains('note-card')) {
+          nextCard.style.transition = 'transform 320ms cubic-bezier(0.22, 1.18, 0.36, 1)';
+          nextCard.style.transform = 'translate3d(0px, 0px, 0px) scale(1) rotateZ(0deg)';
+        }
+
+        countedAmount += note.denom;
+        updateProgress();
+
+        // Trigger Sarvam voice nudge at start, halfway, and completion (rotating personas in Multiple mode)
+        if (!startedNudgeFired) {
+          startedNudgeFired = true;
+          fetchAndSpeakNudge('start');
+        } else if (!halfwayNudgeFired && countedAmount >= TARGET_TOTAL / 2 && countedAmount < TARGET_TOTAL) {
+          halfwayNudgeFired = true;
+          fetchAndSpeakNudge('halfway');
+        } else if (!doneNudgeFired && countedAmount >= TARGET_TOTAL) {
+          doneNudgeFired = true;
+          fetchAndSpeakNudge('done');
+        }
+
+        setTimeout(function () {
+          notes.shift();
+          renderStack();
+        }, 280);
+      }
+
+      function renderStack() {
+        stage.innerHTML = '';
+        if (notes.length === 0) {
+          const doneBox = document.createElement('div');
+          doneBox.className = 'w-[260px] bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col items-center text-center gap-gutter-sm shadow-[0_2px_10px_rgba(26,26,26,0.04)]';
+          doneBox.innerHTML =
+            '<span class="material-symbols-outlined text-[32px] text-success" aria-hidden="true">check_circle</span>' +
+            '<p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">All ' + formatINR(TARGET_TOTAL) + ' Counted</p>' +
+            '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Select a denomination above to count again.</p>' +
+            '<a href="expenses.html" class="mt-gutter-xs inline-flex items-center justify-center min-h-[40px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-sm">View Spends</a>';
+          stage.appendChild(doneBox);
+          return;
+        }
+
+        const visibleCount = Math.min(notes.length, 6);
+        for (let i = visibleCount - 1; i >= 0; i--) {
+          stage.appendChild(createNoteElement(notes[i], i));
+        }
+
+        if (notes.length > 6) {
+          const badge = document.createElement('span');
+          badge.className = 'absolute bottom-gutter-xs right-gutter-lg z-[120] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums shadow-sm';
+          badge.textContent = notes.length + ' notes left';
+          stage.appendChild(badge);
         }
       }
 
-      // Simulate SMS using local regex parser
-      document.getElementById('simulate-sms-btn').addEventListener('click', function () {
-        const sampleSms = 'Debited Rs.1,000.00 towards Swiggy via UPI Ref 436120984122. Avl Bal Rs.24,310.';
-        const parsed = parseBankSms(sampleSms);
-        addExpenseRow(parsed.merchant + ' (SMS)', parsed.category, parsed.amount, false, true);
-      });
-
-      // Category selection
-      const chips = document.querySelectorAll('.category-chip');
-      chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          selectedCategory = chip.getAttribute('data-category');
-          chips.forEach(function (c) {
-            const active = c === chip;
-            c.setAttribute('aria-pressed', String(active));
-            c.className = active
-              ? 'category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
-              : 'category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface';
+      // Denomination tabs
+      const denomTabs = document.querySelectorAll('.denom-tab');
+      denomTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentMode = tab.getAttribute('data-denom');
+          denomTabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'denom-tab min-h-[40px] px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'denom-tab min-h-[40px] px-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface';
           });
+          buildNotes(currentMode);
         });
       });
 
-      // Manual add form
-      document.getElementById('manual-expense-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const input = document.getElementById('manual-amount-input');
-        const val = parseInt(input.value, 10);
-        if (!val || val <= 0) return;
-        addExpenseRow(selectedCategory + ' Expense', selectedCategory, val, false, false);
-        input.value = '';
+      // Orientation toggle
+      const orientBtn = document.getElementById('orientation-toggle-btn');
+      orientBtn.addEventListener('click', function () {
+        isPortrait = !isPortrait;
+        orientBtn.setAttribute('aria-pressed', String(isPortrait));
+        renderStack();
       });
 
       // Initial render
-      renderSummary();
-      renderExpenses();
+      buildNotes('all100');
     })();
   </script>
 </body></html>

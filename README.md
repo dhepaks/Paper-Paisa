@@ -4,8 +4,8 @@
 
 ### Live Demo
 
-- **Interactive Cash Counting (₹1,200 stack):** [paper-paisa.onrender.com/counting.html?amount=1200](https://paper-paisa.onrender.com/counting.html?amount=1200)
-- **Full App (Home → Counting → Family Voice):** [paper-paisa.onrender.com](https://paper-paisa.onrender.com)
+- **Live App (Tactile Cash Counting home):** [paper-paisa.onrender.com](https://paper-paisa.onrender.com)
+- **Direct ₹1,200 stack:** [paper-paisa.onrender.com/?amount=1200](https://paper-paisa.onrender.com/?amount=1200)
 
 > *Best experienced on mobile (or a narrow viewport) with sound on. Note: Render's free tier may take ~30s to wake on the first visit.*
 
@@ -22,8 +22,8 @@ Digital UPI payments make ₹5,000 feel identical to ₹50. **Paper Paisa** turn
 
 ## Screens & Flow
 
-1. **Home (`public/index.html`)** — Daily/monthly totals, on-device SMS simulator, manual entry, and clickable expense rows that immediately trigger a live Sarvam nudge toast + spoken audio.
-2. **Tactile Cash Counting (`public/counting.html`)** — Interactive stack using local `note-500.png`, `note-100.png`, and `note-10.png` images with real Indian note proportions, crisp left-swipe physics, green `COUNTED ✓` stamp, Web Audio paper-flick sound, Portrait/Landscape toggle, and live Sarvam voice nudges at start, halfway, and completion.
+1. **Tactile Cash Counting — Home (`public/index.html`)** — Opens directly onto the interactive stack using local `note-500.png`, `note-100.png`, and `note-10.png` images with real Indian note proportions, crisp left-swipe physics, green `COUNTED ✓` stamp, Web Audio paper-flick sound, Portrait/Landscape toggle, and live Sarvam voice nudges at start, halfway, and completion.
+2. **Spends & SMS (`public/expenses.html`)** — Daily/monthly totals, on-device SMS simulator, manual entry, and clickable expense rows that immediately trigger a live Sarvam nudge toast + spoken audio and launch straight into counting.
 3. **Family Voice (`public/voice.html`)** — Language & persona selectors (including **Multiple** round-robin mode: Mom → Dad → Grandma → Grandpa and custom family member creation), language-matched calibration prompts, live `POST /api/nudge` preview with **Play Nudge**, and 10s `MediaRecorder` voice cloning.
 
 All state persists locally via `localStorage` (`todayTotal`, `monthTotal`, `expenses`, `activeExpense`, `selectedLanguage`, `selectedPersona`, `clonedVoiceIds`).

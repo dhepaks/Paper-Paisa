@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper Paisa — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A1A1A',
+        'on-primary': '#FFFFFF',
+        'surface': '#FAF9F6',
+        'on-surface': '#1A1A1A',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#1A1A1A',
+        'surface-container-low': '#F3F0EF',
+        'surface-container-high': '#EBE7E0',
+        'on-surface-variant': '#5F5E5E',
+        'outline': '#E6E2DA',
+        'outline-strong': '#C8C6C5',
+        'accent': '#D95D39',
+        'on-accent': '#1A1A1A',
+        'accent-container': '#FFEDE8',
+        'on-accent-container': '#862201',
+        'success': '#1F6F4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F2EA',
+        'on-success-container': '#002111',
+        'note-100': '#EDE7F6',
+        'on-note-100': '#2E1A47',
+        'note-100-border': '#D1C4E9',
+        'note-10': '#F5E6D3',
+        'on-note-10': '#3D2814',
+        'note-10-border': '#DFC7A7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'note-flick': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'note-flick': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'note-flick': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col relative pb-[112px]">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-[32px] h-[32px] rounded-sm bg-surface-container border border-outline flex items-center justify-center text-accent shrink-0" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+            <circle cx="12" cy="12" r="2.5"></circle>
+            <path d="M7 9.5h.01M17 14.5h.01"></path>
+          </svg>
+        </div>
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface tracking-tight whitespace-nowrap">
+          <span data-design-text-token="headline-lg-mobile">Paper Paisa</span>
+        </h1>
+      </div>
+
+      <!-- COMPONENT: chip-with-icon -->
+      <a href="voice.html" aria-label="Configure Family Voice" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-[14px] text-success" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-sm">Privacy: On-Device</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-section">
+
+      <!-- Summary Header: Dual Metric Cards -->
+      <section aria-label="Spend summary" class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col justify-between gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <h2 data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Today&#39;s Spend</h2>
+            <span class="w-[8px] h-[8px] rounded-full bg-accent" aria-hidden="true"></span>
+          </header>
+          <div>
+            <p id="today-spend-value" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">₹2,000</p>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col justify-between gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <h2 data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">This Month</h2>
+          </header>
+          <div>
+            <p id="month-spend-value" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">₹18,450</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- On-Device SMS Sync Card -->
+      <!-- COMPONENT: card-action -->
+      <section aria-label="On-device SMS sync">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">verified_user</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Read Bank SMS Locally</h2>
+            </div>
+
+            <!-- COMPONENT: toggle-standard -->
+            <button id="sms-toggle-btn" data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Read Bank SMS Locally" class="relative inline-flex items-center shrink-0 w-[52px] h-8 rounded-full bg-success p-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span id="sms-toggle-thumb" class="inline-block w-[24px] h-[24px] rounded-full bg-on-success translate-x-[20px] transition-transform duration-state-change ease-state-change shadow-sm"></span>
+            </button>
+          </header>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Filtered on your phone only. Personal chats and OTPs never leave your device.
+          </p>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline">
+            <button id="simulate-sms-btn" type="button" class="inline-flex items-center gap-gutter-sm min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline text-on-surface transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="material-symbols-outlined text-[15px] text-on-accent-container" aria-hidden="true">sms</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">₹1,000 • Swiggy • Auto-detected</span>
+            </button>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-container">Simulate SMS</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Manual Expense Entry -->
+      <section aria-label="Manual expense entry" class="bg-surface-container border border-outline rounded-lg p-gutter-lg shadow-[0_2px_10px_rgba(26,26,26,0.04)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Add Expense</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Manual entry</span>
+        </div>
+
+        <form id="manual-expense-form" class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex items-center flex-1 min-h-[48px] bg-surface border border-outline rounded-full px-gutter-lg gap-gutter-xs focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors duration-state-change">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant select-none" aria-hidden="true">₹</span>
+            <input id="manual-amount-input" type="number" inputmode="numeric" min="1" placeholder="Amount" aria-label="Expense amount in rupees" class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 tabular-nums">
+          </label>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="manual-add-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Add expense" class="inline-flex items-center justify-center shrink-0 w-[48px] h-[48px] rounded-full bg-surface-container border border-outline text-on-surface transition-transform duration-state-change active:scale-95 hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+          </button>
+        </form>
+
+        <!-- Category Chips -->
+        <div id="category-chips" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs" role="group" aria-label="Expense category">
+          <button data-category="Food" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Food</span>
+          </button>
+          <button data-category="Grocery" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
+            <span data-design-text-token="label-sm">Grocery</span>
+          </button>
+          <button data-category="Travel" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
+            <span data-design-text-token="label-sm">Travel</span>
+          </button>
+          <button data-category="Bills" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
+            <span data-design-text-token="label-sm">Bills</span>
+          </button>
+          <button data-category="Other" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
+            <span data-design-text-token="label-sm">Other</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Recent Spends List -->
+      <section aria-label="Recent spends" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <div class="flex flex-col">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Today&#39;s Spends</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tap any row for a live family voice nudge</span>
+          </div>
+          <span id="spend-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 entries</span>
+        </div>
+
+        <ul id="recent-spends-list" class="bg-surface-container border border-outline rounded-lg divide-y divide-outline overflow-hidden shadow-[0_2px_10px_rgba(26,26,26,0.04)]"></ul>
+      </section>
+
+    </main>
+
+    <!-- Floating Nudge Toast Bubble -->
+    <div id="nudge-toast" hidden role="status" aria-live="polite" class="fixed bottom-[86px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] z-40 bg-surface-container border border-outline rounded-lg px-gutter-lg py-gutter-md shadow-[0_12px_28px_rgba(26,26,26,0.14)] flex items-start gap-gutter-md transition-all duration-surface-enter">
+      <div class="w-[36px] h-[36px] rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+        <span id="nudge-toast-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="nudge-toast-speaker" data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-container truncate">Mom • English</span>
+          <button id="nudge-toast-close" type="button" aria-label="Close nudge" class="text-on-surface-variant hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="nudge-toast-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty"></p>
+      </div>
+    </div>
+
+    <!-- Sticky Primary CTA Button (Bottom) -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 px-page-margin pb-gutter-lg pt-gutter-md bg-gradient-to-t from-surface via-surface to-transparent flex items-center gap-gutter-sm">
+      <!-- COMPONENT: button-primary -->
+      <a id="see-as-rupees-btn" href="index.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_4px_16px_rgba(26,26,26,0.16)] transition-transform duration-state-change ease-state-change active:scale-[0.98] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+        <span id="see-as-rupees-label" data-design-text-token="label-lg">See as Rupees</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="voice.html" aria-label="Family Voice Settings" class="inline-flex items-center justify-center w-[52px] h-[52px] rounded-full bg-surface-container border border-outline text-on-surface shadow-[0_4px_12px_rgba(26,26,26,0.08)] hover:bg-surface-container-low transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_EXPENSES = [
+        { id: 'exp-1', title: 'Swiggy', category: 'Food', amount: 500, time: '1:14 PM', isSplit: false },
+        { id: 'exp-2', title: 'BigBasket', category: 'Grocery', amount: 1200, time: '11:05 AM', isSplit: true },
+        { id: 'exp-3', title: 'Namma Metro', category: 'Travel', amount: 300, time: '9:30 AM', isSplit: false }
+      ];
+
+      const LANG_CODE_MAP = {
+        English: 'en-IN',
+        Hindi: 'hi-IN',
+        Telugu: 'te-IN',
+        Tamil: 'ta-IN',
+        Kannada: 'kn-IN'
+      };
+
+      const categoryIcons = {
+        Food: 'restaurant',
+        Grocery: 'shopping_basket',
+        Travel: 'directions_subway',
+        Bills: 'receipt_long',
+        Other: 'payments'
+      };
+
+      // Shared localStorage state
+      let expenses = JSON.parse(localStorage.getItem('expenses') || 'null') || DEFAULT_EXPENSES;
+      let todayTotal = Number(localStorage.getItem('todayTotal'));
+      if (!Number.isFinite(todayTotal) || todayTotal <= 0) {
+        todayTotal = expenses.reduce(function (sum, e) { return sum + (Number(e.amount) || 0); }, 0);
+      }
+      let monthTotal = Number(localStorage.getItem('monthTotal'));
+      if (!Number.isFinite(monthTotal) || monthTotal <= 0) {
+        monthTotal = 18450;
+      }
+      let activeExpense = JSON.parse(localStorage.getItem('activeExpense') || 'null') || expenses[0];
+      let selectedCategory = 'Food';
+      let currentAudio = null;
+      let toastTimer = null;
+
+      function persistState() {
+        localStorage.setItem('expenses', JSON.stringify(expenses));
+        localStorage.setItem('todayTotal', String(todayTotal));
+        localStorage.setItem('monthTotal', String(monthTotal));
+        localStorage.setItem('activeExpense', JSON.stringify(activeExpense));
+      }
+
+      persistState();
+
+      function formatINR(num) {
+        return '₹' + Number(num || 0).toLocaleString('en-IN');
+      }
+
+      // On-device SMS regex parser (pure JS, zero LLM)
+      function parseBankSms(smsText) {
+        const amtMatch = smsText.match(/(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d{1,2})?)/i);
+        const merchantMatch = smsText.match(/(?:to|at|towards)\s+([A-Za-z0-9 &.'-]+?)(?:\s+(?:on|via|Ref|UPI|Avl)|\.|$)/i);
+        const amount = amtMatch ? Math.round(parseFloat(amtMatch[1].replace(/,/g, ''))) : 1000;
+        const merchant = merchantMatch ? merchantMatch[1].trim() : 'Swiggy';
+        return { amount, merchant, category: /swiggy|zomato|cafe|food/i.test(merchant) ? 'Food' : 'Other' };
+      }
+
+      const todayEl = document.getElementById('today-spend-value');
+      const monthEl = document.getElementById('month-spend-value');
+      const countEl = document.getElementById('spend-count-label');
+      const listEl = document.getElementById('recent-spends-list');
+      const seeAsRupeesBtn = document.getElementById('see-as-rupees-btn');
+      const seeAsRupeesLabel = document.getElementById('see-as-rupees-label');
+
+      const toastEl = document.getElementById('nudge-toast');
+      const toastSpeaker = document.getElementById('nudge-toast-speaker');
+      const toastText = document.getElementById('nudge-toast-text');
+      const toastClose = document.getElementById('nudge-toast-close');
+
+      toastClose.addEventListener('click', function () {
+        toastEl.hidden = true;
+      });
+
+      function updateCTA() {
+        const amt = activeExpense ? activeExpense.amount : 500;
+        seeAsRupeesLabel.textContent = 'See ' + formatINR(amt) + ' as Rupees';
+        seeAsRupeesBtn.href = 'index.html?amount=' + encodeURIComponent(amt);
+      }
+
+      function renderSummary() {
+        todayEl.textContent = formatINR(todayTotal);
+        monthEl.textContent = formatINR(monthTotal);
+        countEl.textContent = expenses.length + (expenses.length === 1 ? ' entry' : ' entries');
+        updateCTA();
+      }
+
+      function showToast(speakerLabel, message) {
+        toastSpeaker.textContent = speakerLabel;
+        toastText.textContent = message;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.hidden = true;
+        }, 9000);
+      }
+
+      async function playVoiceAudio(text, language, persona) {
+        try {
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio = null;
+          }
+          const clonedVoiceIds = JSON.parse(localStorage.getItem('clonedVoiceIds') || '{}');
+          const voiceMeta = clonedVoiceIds[persona] || {};
+          const res = await fetch('/api/tts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: text,
+              language: language,
+              language_code: LANG_CODE_MAP[language] || 'en-IN',
+              persona: persona,
+              speaker: voiceMeta.fallback_speaker || undefined,
+              voice_id: voiceMeta.voice_id || undefined
+            })
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.audio) {
+            currentAudio = new Audio('data:audio/wav;base64,' + data.audio);
+            currentAudio.play().catch(function () {});
+          }
+        } catch (err) {
+          console.warn('TTS playback skipped:', err);
+        }
+      }
+
+      const ROUND_PERSONAS = ['Mom', 'Dad', 'Grandma', 'Grandpa'];
+      let homeRoundIdx = 0;
+
+      async function triggerNudgeForExpense(exp) {
+        const selected = localStorage.getItem('selectedPersona') || 'Mom';
+        const persona = selected === 'Multiple'
+          ? ROUND_PERSONAS[homeRoundIdx++ % ROUND_PERSONAS.length]
+          : selected;
+        const language = localStorage.getItem('selectedLanguage') || 'English';
+        showToast(persona + ' • ' + language, 'Thinking…');
+
+        try {
+          const res = await fetch('/api/nudge', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              merchant: exp.title,
+              category: exp.category,
+              amount: exp.amount,
+              persona: persona,
+              language: language,
+              todayTotal: todayTotal
+            })
+          });
+          const data = await res.json();
+          const line = data.text || (formatINR(exp.amount) + ' on ' + exp.title + '? Think twice!');
+          showToast(persona + ' • ' + language, '"' + line + '"');
+          playVoiceAudio(line, language, persona);
+        } catch (err) {
+          showToast(persona + ' • ' + language, 'Could not reach Sarvam nudge server.');
+        }
+      }
+
+      function renderExpenses() {
+        listEl.innerHTML = '';
+        expenses.forEach(function (exp) {
+          const isActive = activeExpense && activeExpense.id === exp.id;
+          const icon = categoryIcons[exp.category] || 'payments';
+          const li = document.createElement('li');
+          li.tabIndex = 0;
+          li.setAttribute('role', 'button');
+          li.setAttribute('aria-label', exp.title + ' ' + formatINR(exp.amount) + ' — tap for voice nudge');
+          li.className = 'px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ' + (isActive ? 'bg-accent-container/40' : '');
+          li.innerHTML =
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<div class="w-[40px] h-[40px] rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">' +
+                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">' + icon + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<div class="flex items-center gap-gutter-sm">' +
+                  '<span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">' + exp.title + '</span>' +
+                  (exp.isSplit ? '<span data-design-text-token="label-sm" class="px-gutter-sm py-[2px] rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Split</span>' : '') +
+                '</div>' +
+                '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">' + exp.category + ' • ' + exp.time + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-sm shrink-0">' +
+              '<span class="material-symbols-outlined text-[16px] text-accent opacity-70" aria-hidden="true">volume_up</span>' +
+              '<span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">' + formatINR(exp.amount) + '</span>' +
+            '</div>';
+
+          function onSelect() {
+            activeExpense = exp;
+            persistState();
+            updateCTA();
+            renderExpenses();
+            triggerNudgeForExpense(exp);
+          }
+
+          li.addEventListener('click', onSelect);
+          li.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelect();
+            }
+          });
+          listEl.appendChild(li);
+        });
+      }
+
+      // SMS Toggle
+      const smsToggleBtn = document.getElementById('sms-toggle-btn');
+      const smsToggleThumb = document.getElementById('sms-toggle-thumb');
+      smsToggleBtn.addEventListener('click', function () {
+        const isOn = smsToggleBtn.getAttribute('aria-checked') === 'true';
+        const next = !isOn;
+        smsToggleBtn.setAttribute('aria-checked', String(next));
+        if (next) {
+          smsToggleBtn.classList.remove('bg-surface-container-high', 'border', 'border-outline-strong');
+          smsToggleBtn.classList.add('bg-success');
+          smsToggleThumb.classList.remove('bg-surface-container', 'translate-x-0', 'w-[22px]', 'h-[22px]');
+          smsToggleThumb.classList.add('bg-on-success', 'translate-x-[20px]', 'w-[24px]', 'h-[24px]');
+        } else {
+          smsToggleBtn.classList.remove('bg-success');
+          smsToggleBtn.classList.add('bg-surface-container-high', 'border', 'border-outline-strong');
+          smsToggleThumb.classList.remove('bg-on-success', 'translate-x-[20px]', 'w-[24px]', 'h-[24px]');
+          smsToggleThumb.classList.add('bg-surface-container', 'translate-x-0', 'w-[22px]', 'h-[22px]');
+        }
+      });
+
+      function addExpenseRow(title, category, amount, isSplit, autoNudge) {
+        const exp = {
+          id: 'exp-' + Date.now(),
+          title: title,
+          category: category,
+          amount: amount,
+          time: 'Just now',
+          isSplit: Boolean(isSplit)
+        };
+        expenses.unshift(exp);
+        todayTotal += amount;
+        monthTotal += amount;
+        activeExpense = exp;
+        persistState();
+        renderSummary();
+        renderExpenses();
+        if (autoNudge) {
+          triggerNudgeForExpense(exp);
+        }
+      }
+
+      // Simulate SMS using local regex parser
+      document.getElementById('simulate-sms-btn').addEventListener('click', function () {
+        const sampleSms = 'Debited Rs.1,000.00 towards Swiggy via UPI Ref 436120984122. Avl Bal Rs.24,310.';
+        const parsed = parseBankSms(sampleSms);
+        addExpenseRow(parsed.merchant + ' (SMS)', parsed.category, parsed.amount, false, true);
+      });
+
+      // Category selection
+      const chips = document.querySelectorAll('.category-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedCategory = chip.getAttribute('data-category');
+          chips.forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', String(active));
+            c.className = active
+              ? 'category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'category-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface';
+          });
+        });
+      });
+
+      // Manual add form
+      document.getElementById('manual-expense-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('manual-amount-input');
+        const val = parseInt(input.value, 10);
+        if (!val || val <= 0) return;
+        addExpenseRow(selectedCategory + ' Expense', selectedCategory, val, false, false);
+        input.value = '';
+      });
+
+      // Initial render
+      renderSummary();
+      renderExpenses();
+    })();
+  </script>
+</body></html>
