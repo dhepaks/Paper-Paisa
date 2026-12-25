@@ -1,8 +1,8 @@
-# Paper money — Sarvam Year-End Hackathon MVP
+# Paper Paisa — Sarvam Year-End Hackathon MVP
 
 **Restoring the physical pain of paying in the UPI era.**
 
-Digital UPI payments make ₹5,000 feel identical to ₹50. **Paper money** turns every expense back into a physical stack of ₹100 and ₹10 notes you have to flick through—paired with a warm, instant reaction in your family's voice via **Sarvam AI**.
+Digital UPI payments make ₹5,000 feel identical to ₹50. **Paper Paisa** turns every expense back into a physical stack of ₹100 and ₹10 notes you have to flick through—paired with a warm, instant reaction in your family's voice via **Sarvam AI**.
 
 ## Lean & Intelligent Architecture
 

@@ -104,7 +104,7 @@ function fallbackNudge({ merchant, amount, persona, language }) {
 
 // a. Health check
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok", app: "Paper money" });
+  res.json({ status: "ok", app: "Paper Paisa" });
 });
 
 // b. Real-time contextual family feedback line
@@ -348,7 +348,7 @@ app.post("/api/voice-clone", async (req, res) => {
 
     const form = new FormData();
     form.append("file", blob, `${persona.toLowerCase().replace(/\s+/g, "-")}.${ext}`);
-    form.append("name", `PaperMoney-${persona}`);
+    form.append("name", `PaperPaisa-${persona}`);
     form.append("language", resolveLangCode(language));
 
     const upstream = await fetch("https://api.sarvam.ai/voices/create", {
@@ -395,5 +395,5 @@ app.post("/api/voice-clone", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Paper money MVP running at http://localhost:${PORT}`);
+  console.log(`Paper Paisa MVP running at http://localhost:${PORT}`);
 });

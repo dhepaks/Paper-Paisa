@@ -1,11 +1,11 @@
 ---
-name: "Paper money"
+name: "Paper Paisa"
 description: "Warm, refined, minimal Indian editorial tech design system for on-device expense tracking and tactile rupee cash-counting."
 ---
 
 ## Overview
 
-Paper money embodies a calm, high-trust Indian editorial tech aesthetic inspired by Sarvam.ai. The interface feels like fine stationery meeting modern financial clarity—warm off-white paper surfaces, crisp hairline borders, deep charcoal ink, terracotta accents, and tactile currency representations. Designed for mobile-first Android ergonomics with generous whitespace, minimum 48dp touch targets, and zero visual clutter.
+Paper Paisa embodies a calm, high-trust Indian editorial tech aesthetic inspired by Sarvam.ai. The interface feels like fine stationery meeting modern financial clarity—warm off-white paper surfaces, crisp hairline borders, deep charcoal ink, terracotta accents, and tactile currency representations. Designed for mobile-first Android ergonomics with generous whitespace, minimum 48dp touch targets, and zero visual clutter.
 
 ## Colors
 
