@@ -36,3 +36,14 @@ npm start
 ```
 
 Ensure `.env` contains `SARVAM_API_KEY=...` (gitignored). Open `http://localhost:3000`.
+
+## Android payment screen prompt
+
+The Android app can detect likely checkout and payment screens in other apps and show a **Count this as money** bubble. It uses Android's Accessibility Service to read visible UI text and Sarvam Prism to classify the screen. For this feature, a bounded sample of visible screen text (up to 2,000 characters) is sent to this app's server and then to Sarvam; recognized passwords, verification codes, email addresses, phone numbers, and card numbers are removed first. The app does not store the text, and the server response is marked `no-store`. The Sarvam API key stays on the server.
+
+1. Start the Paper Paisa server with `SARVAM_API_KEY` configured and deploy it over HTTPS, or use the existing hosted service.
+2. Open the Android project in `android/` with Android Studio and run the `app` configuration on an Android 8.0+ device.
+3. In Paper Paisa, enable **Display over other apps** and **Payment screen detection**. Android opens its settings pages for these user-granted permissions.
+4. When Sarvam Prism classifies an active checkout screen with at least 90% probability, tap **Count this as money** to open the tactile counter. If the server is unavailable, the app uses local payment-screen cues.
+
+The app points to `https://paper-paisa.onrender.com/` by default. To use another server, set the Gradle property `paperPaisaApiBaseUrl` to the server's base URL.

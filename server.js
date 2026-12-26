@@ -107,6 +107,63 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", app: "Paper Paisa" });
 });
 
+// Decide whether visible text describes an active payment or checkout screen.
+// The Sarvam key stays on the server; Android sends only a bounded text sample.
+app.post("/api/payment-screen", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  const screenText = typeof req.body?.screenText === "string" ? req.body.screenText.trim() : "";
+  const packageName = typeof req.body?.packageName === "string" ? req.body.packageName.slice(0, 160) : "";
+
+  if (!screenText) {
+    return res.status(400).json({ error: "screenText is required" });
+  }
+  if (screenText.length > 2000) {
+    return res.status(400).json({ error: "screenText must be 2000 characters or fewer" });
+  }
+  if (!API_KEY) {
+    return res.status(503).json({ error: "SARVAM_API_KEY is missing on the server." });
+  }
+
+  try {
+    const upstream = await fetch("https://api.sarvam.ai/v2/systemone", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "api-subscription-key": API_KEY,
+      },
+      signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({
+        model: "sarvam-prism",
+        state: { package_name: packageName, visible_screen_text: screenText },
+        questions: {
+          payment_screen: {
+            type: "noul",
+            instructions: "Is the visible screen an active purchase checkout, payment selection, or payment confirmation screen where the user is about to pay for goods or services? Answer yes only for an active payment flow. Do not classify order history, receipts, wallet home screens, or general mentions of payment as active payment screens.",
+          },
+        },
+      }),
+    });
+
+    if (!upstream.ok) {
+      const details = await upstream.text();
+      console.error("Sarvam /payment-screen error:", upstream.status, details);
+      return res.status(502).json({ error: "Payment screen classification failed" });
+    }
+
+    const data = await upstream.json();
+    const probability = Number(data?.answers?.payment_screen?.noul);
+    if (!Number.isFinite(probability)) {
+      console.error("Sarvam /payment-screen returned no probability");
+      return res.status(502).json({ error: "Payment screen classification returned an invalid response" });
+    }
+
+    return res.json({ isPaymentPage: probability >= 0.9, probability });
+  } catch (err) {
+    console.error("Sarvam /payment-screen exception:", err.message);
+    return res.status(502).json({ error: "Payment screen classification failed" });
+  }
+});
+
 // b. Real-time contextual family feedback line
 app.post("/api/nudge", async (req, res) => {
   const {
